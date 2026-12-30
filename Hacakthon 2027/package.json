@@ -1,0 +1,13 @@
+{
+  "name": "hackathon-2027-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workspace launcher forwarding npm scripts to ai-document-assistant",
+  "scripts": {
+    "start": "python ai-document-assistant/start.py",
+    "dev": "python ai-document-assistant/start.py --dev",
+    "setup": "python ai-document-assistant/start.py --setup",
+    "test": "python ai-document-assistant/start.py --test",
+    "check": "python ai-document-assistant/start.py --check"
+  }
+}

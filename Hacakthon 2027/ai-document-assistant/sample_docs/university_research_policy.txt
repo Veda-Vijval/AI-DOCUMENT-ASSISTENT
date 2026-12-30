@@ -1,0 +1,79 @@
+NORTHBRIDGE UNIVERSITY
+RESEARCH DATA MANAGEMENT & AI GOVERNANCE HANDBOOK
+Policy ID: RDM-2026-04 | Effective Date: January 15, 2026 | Version: 3.2
+Policy Owner: Office of Research Integrity & Information Security
+
+SECTION 1: PURPOSE, SCOPE & GOVERNANCE ROLES
+
+1.1 Purpose
+Northbridge University establishes this policy to guarantee that all academic, clinical, and sponsored research data is collected, stored, shared, archived, and analyzed with artificial intelligence (AI) tools in a reliable, transparent, and auditable manner. Consistent governance prevents data loss, eliminates undocumented workflows, and ensures institutional compliance with federal funding sponsors and institutional review boards.
+
+1.2 Applicability
+This handbook applies to all faculty members, Principal Investigators (PIs), postdoctoral fellows, graduate and undergraduate research assistants, visiting scholars, and administrative staff handling research records generated under Northbridge University auspices.
+
+1.3 Designated Governance Roles
+- Principal Investigator (PI): Holds primary operational accountability for project-level data management plans, day-to-day access authorization, and ensuring research team members follow approved storage and AI usage controls.
+- Institutional Data Steward: Appointed by the Office of Research Integrity to oversee enterprise data classification, repository retention compliance, metadata quality standards, and formal review of sensitive dataset workflows.
+- IRB Ethics Chair: Chairs the Institutional Review Board and governs ethical compliance, informed consent boundaries, de-identification verification, and secondary use of human-subjects records.
+- Chief Information Security Officer (CISO): Directs cybersecurity architecture, approves third-party AI vendor security posture, and leads formal incident containment and forensic investigations.
+
+SECTION 2: DATA CLASSIFICATION LEVELS
+
+All research datasets must be labeled with one of four classification tiers prior to storage or external analysis:
+
+- Level 1 — Public Data: Published journal manuscripts, open-access replication packages, and anonymized benchmark corpora explicitly approved for unrestricted public release.
+- Level 2 — Internal Data: Preliminary laboratory notebooks, internal grant drafts, non-sensitive departmental workflows, and aggregated operational metrics intended strictly for university personnel.
+- Level 3 — Confidential Data: Unpublished sponsor-funded datasets subject to non-disclosure agreements, proprietary software algorithms, intellectual property disclosures, and coded participant tables where a re-identification key exists internally.
+- Level 4 — Restricted Data: Individually identifiable protected health information (PHI), clinical trial participant identifiers, genomic sequences linked to living donors, biometric records, and export-controlled defense research materials.
+
+SECTION 3: DATA RETENTION, STORAGE & ARCHIVAL RULES
+
+3.1 Mandatory Retention Periods
+To maintain reproducible science and satisfy audit obligations, raw research data and supporting documentation must be preserved according to the following minimum retention schedule after final project closeout or publication (whichever occurs later):
+- Externally Funded Clinical & Human-Subjects Raw Research Data: Minimum retention period of 7 years following study completion and final sponsor financial reporting.
+- General Academic & Non-Clinical Raw Research Data: Minimum retention period of 5 years following final publication or thesis deposit.
+- Biospecimen Linkage & Chain-of-Custody Cross-Reference Logs: Minimum retention period of 10 years in alignment with Clinical Laboratory SOP-LAB-112.
+- Preliminary Working Drafts & Scratch Calculations: Retained for at least 3 years unless superseded by a version-controlled final archival snapshot.
+
+3.2 Approved Storage Repositories
+Primary research datasets classified as Level 2 or higher must be stored exclusively on encrypted Northbridge Managed Research Storage clusters with automated nightly snapshots and geographic redundancy. Storing Level 3 or Level 4 research files on unmanaged personal laptops, unencrypted USB flash drives, or consumer cloud sync folders is strictly prohibited.
+
+3.3 End-of-Lifecycle Disposal
+When the applicable retention period expires and no litigation hold or sponsor audit is active, the Principal Investigator must submit Disposal Authorization Form RDM-14 to the Institutional Data Steward. Approved destruction requires NIST 800-88 compliant cryptographic erasure and a signed certificate of destruction retained in the university archive.
+
+SECTION 4: APPROVED AI & LARGE LANGUAGE MODEL (LLM) USAGE RULES
+
+4.1 Permitted vs. Prohibited AI Workflows
+Northbridge University encourages responsible adoption of Retrieval-Augmented Generation (RAG) and AI document assistants to accelerate literature review, protocol verification, and policy lookup. However, researchers must strictly adhere to data classification boundaries:
+- Level 1 (Public) and Level 2 (Internal) documents may be analyzed using university-approved AI workspaces or local self-hosted document assistants.
+- Uploading Level 3 (Confidential) or Level 4 (Restricted) datasets to unapproved consumer AI websites, public chat interfaces, or external endpoints that retain user prompts for model training is strictly prohibited.
+
+4.2 Approval Authority for Sensitive Datasets
+Any AI tool, external LLM API, or automated analytics pipeline used with sensitive datasets (Level 3 Confidential or Level 4 Restricted) requires formal joint written approval. Both the Institutional Data Steward and the IRB Ethics Chair must approve sensitive-dataset AI usage prior to ingestion. Approval requests must be submitted through Form AI-GOV-02 ("Sensitive Data AI Authorization") and undergo a zero-data-retention security verification by the CISO's office before access credentials are issued.
+
+4.3 Grounding, Human Verification & Citation Logging
+AI-generated outputs used in grant proposals, regulatory submissions, manuscripts, or compliance reviews must meet three transparency controls:
+1. Grounded Verification: Every factual figure, threshold, or regulatory claim produced by an AI assistant must be verified by a qualified human researcher against the underlying source document.
+2. Explicit Source Citations: AI-assisted summaries must preserve exact document filenames and page or section references so reviewers can trace claims directly to verbatim passages.
+3. Auditable Query History: Automated document Q&A systems deployed in university labs must maintain a timestamped audit trail recording uploaded source files, user questions, retrieved passage IDs, and model responses for a minimum of 5 years.
+
+SECTION 5: SECURITY INCIDENT & DATA BREACH ESCALATION PROTOCOL
+
+5.1 Immediate Containment & Escalation Steps
+Any researcher, student, or staff member who suspects unauthorized disclosure, accidental upload of Restricted data to an external AI service, lost unencrypted media, or compromised credentials must follow these mandatory escalation steps: immediately halt the affected workflow and isolate the device or revoke exposed API keys within 1 hour of discovery.
+
+5.2 Mandatory Reporting Timeline
+All suspected or confirmed data security incidents and policy breaches must be formally reported within 24 hours of discovery by emailing security@northbridge.edu (24/7 Security Operations Center) and copying the Institutional Data Steward. The initial report must document the affected dataset classification, approximate record count, involved systems or AI vendors, and containment actions already taken.
+
+5.3 Investigation, Postmortem & External Notification
+- Within 48 hours of report receipt, the CISO and IRB Ethics Chair convene an Incident Assessment Panel to evaluate regulatory impact.
+- Within 72 hours, if personally identifiable health data or sponsored clinical records were exposed, Legal Counsel and the CISO issue mandatory external notifications to applicable federal regulators and affected funding agencies.
+- Within 10 business days, the Principal Investigator and Security Operations team must finalize a written Root-Cause Postmortem and Corrective Action Plan (Form INC-07).
+
+SECTION 6: ANNUAL AUDIT, TRAINING & ACCOUNTABILITY
+
+6.1 Annual Compliance Audit
+Each October, the Office of Research Integrity conducts an Annual Research Governance Audit across all active departments. Audited labs must present current data inventories, signed Form AI-GOV-02 authorizations where applicable, and exportable JSON or CSV audit logs demonstrating accountable document and AI usage.
+
+6.2 Mandatory Training & Enforcement
+All personnel covered under this policy must complete the Research Data & Responsible AI Training module upon onboarding and renew certification every 12 months. Material violations of data classification or prohibited AI upload rules may result in suspension of computing privileges, IRB protocol pause, or formal disciplinary review.

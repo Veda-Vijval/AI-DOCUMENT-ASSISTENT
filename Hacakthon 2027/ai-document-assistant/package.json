@@ -1,0 +1,13 @@
+{
+  "name": "ai-document-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-command npm launcher scripts for AI Document Assistant (FastAPI + transparent RAG)",
+  "scripts": {
+    "start": "python start.py",
+    "dev": "python start.py --dev",
+    "setup": "python start.py --setup",
+    "test": "python start.py --test",
+    "check": "python start.py --check"
+  }
+}

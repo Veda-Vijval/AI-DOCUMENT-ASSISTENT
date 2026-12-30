@@ -1,0 +1,1612 @@
+[
+  {
+    "chunk_id": "doc_5e580482_p1_c0",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 1,
+    "chunk_index": 0,
+    "char_count": 501,
+    "word_count": 70,
+    "text": "KL UNIVERSITY\nDEPARTMENT OF COMPUTER SCIENCE & ENGINEERING\n\nINFORMATION ASSURANCE & SECURITY COURSE\nMATERIAL (15CS3112)\n\nComputer Security - generic name for the collection of tools designed to protect data and to\nthwart hackers\nNetwork Security - measures to protect data during their transmission\nInformation Security – Safeguarding an organization data from unauthorized access or\nmodification.\nConsider 3 aspects of information security:\n⚫ security attacks\n⚫ security mechanism\n⚫ security services"
+  },
+  {
+    "chunk_id": "doc_5e580482_p1_c1",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 1,
+    "chunk_index": 1,
+    "char_count": 564,
+    "word_count": 82,
+    "text": "modification.\nConsider 3 aspects of information security:\n⚫ security attacks\n⚫ security mechanism\n⚫ security services\n\nPASSIVE ATTACKS:\nPassive attacks are in the nature of eavesdropping on, or monitoring of, transmissions.\nThe goal of the opponent is to obtain information that is being transmitted. Two types of passive\nattacks are release of message contents and traffic analysis\nThe release of message contents is easily understood. A telephone conversation, an\nelectronic mail message, and a transferred file may contain sensitive or confidential information."
+  },
+  {
+    "chunk_id": "doc_5e580482_p1_c2",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 1,
+    "chunk_index": 2,
+    "char_count": 432,
+    "word_count": 66,
+    "text": "conversation, an\nelectronic mail message, and a transferred file may contain sensitive or confidential information.\n\nA second type of passive attack, traffic analysis, is subtler Suppose that we had a way of\nmasking the contents of messages or other information traffic so that opponents, even if they\ncaptured the message, could not extract the information from the message. The common\ntechnique for masking contents is encryption."
+  },
+  {
+    "chunk_id": "doc_5e580482_p2_c3",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 2,
+    "chunk_index": 3,
+    "char_count": 560,
+    "word_count": 93,
+    "text": "ACTIVE ATTACKS:\n\nIn a masquerade attack, the intruder pretends to be a particular user of a system to gain access\nor to gain greater privileges than they are authorized for. A masquerade may be attempted\nthrough the use of stolen login IDs and passwords, through finding security gaps in programs or\nthrough bypassing the authentication mechanism.\n\nIn a session replay attack, a hacker steals an authorized user’s log in information by stealing the\nsession ID. The intruder gains access and the ability to do anything the authorized user can do on\nthe website."
+  },
+  {
+    "chunk_id": "doc_5e580482_p3_c4",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 3,
+    "chunk_index": 4,
+    "char_count": 356,
+    "word_count": 60,
+    "text": "In a message modification attack, an intruder alters packet header addresses to direct a message\nto a different destination or modify the data on a target machine.\n\nIn a denial of service (DoS) attack, users are deprived of access to a network or web resource.\nThis is generally accomplished by overwhelming the target with more traffic than it can handle."
+  },
+  {
+    "chunk_id": "doc_5e580482_p4_c5",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 4,
+    "chunk_index": 5,
+    "char_count": 542,
+    "word_count": 84,
+    "text": "Security ServiceS – enhance security of data processing systems and information transfers of\nan organization\n• X.800: “a service provided by a protocol layer of communicating open systems, which ensures\nadequate security of the systems or of data transfers” • RFC 2828: “a processing or\ncommunication service provided by a system to give a specific kind of protection to system\nresources.\nSecurity Services (X.800)\n• Authentication - assurance that communicating entity is the one claimed – have both peer-\nentity & data origin authentication"
+  },
+  {
+    "chunk_id": "doc_5e580482_p4_c6",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 4,
+    "chunk_index": 6,
+    "char_count": 559,
+    "word_count": 88,
+    "text": "- assurance that communicating entity is the one claimed – have both peer-\nentity & data origin authentication\n• Access Control - prevention of the unauthorized use of a resource\n• Data Confidentiality - protection of data from unauthorized disclosure\n• Data Integrity - assurance that data received is as sent by an authorized entity\n• Non-Repudiation - protection against denial by one of the parties in a communication\n• Availability - resource accessible/usable.\n\nSecurity Mechanism • feature designed to detect, prevent, or recover from a security attack"
+  },
+  {
+    "chunk_id": "doc_5e580482_p4_c7",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 4,
+    "chunk_index": 7,
+    "char_count": 415,
+    "word_count": 49,
+    "text": "accessible/usable.\n\nSecurity Mechanism • feature designed to detect, prevent, or recover from a security attack\nspecific security mechanisms: – encipherment, digital signatures, access controls, data integrity,\nauthentication exchange, traffic padding, routing control, notarization\n• pervasive security mechanisms: – trusted functionality, security labels, event detection,\nsecurity audit trails, security recovery"
+  },
+  {
+    "chunk_id": "doc_5e580482_p5_c8",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 5,
+    "chunk_index": 8,
+    "char_count": 594,
+    "word_count": 89,
+    "text": "Model for Network Security\n\nusing this model requires us to: 1. design a suitable algorithm for the security transformation 2.\ngenerate the secret information (keys) used by the algorithm 3. develop methods to distribute and\nshare the secret information 4. specify a protocol enabling the principals to use the\ntransformation and secret information for a security service\n\nSymmetric encryption, also referred to as conventional encryption or single-key\nencryption, was the only type of encryption in use prior to the development of public-key\nencryption. Before beginning, we define some terms."
+  },
+  {
+    "chunk_id": "doc_5e580482_p5_c9",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 5,
+    "chunk_index": 9,
+    "char_count": 533,
+    "word_count": 84,
+    "text": "type of encryption in use prior to the development of public-key\nencryption. Before beginning, we define some terms. An original message is known as the\nplaintext, while the coded message is called the ciphertext. The process of converting from\nplaintext to ciphertext is known as enciphering or encryption; restoring the plaintext from the\nciphertext is deciphering or decryption. The many schemes used for enciphering constitute the\narea of study known as cryptography. Such a scheme is known as a cryptographic system or a\ncipher."
+  },
+  {
+    "chunk_id": "doc_5e580482_p5_c10",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 5,
+    "chunk_index": 10,
+    "char_count": 380,
+    "word_count": 58,
+    "text": "constitute the\narea of study known as cryptography. Such a scheme is known as a cryptographic system or a\ncipher. Techniques used for deciphering a message without any knowledge of the enciphering\ndetails fall into the area of cryptanalysis. Cryptanalysis is what the layperson calls “breaking the\ncode.” The areas of cryptography and cryptanalysis together are called cryptology."
+  },
+  {
+    "chunk_id": "doc_5e580482_p6_c11",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 6,
+    "chunk_index": 11,
+    "char_count": 511,
+    "word_count": 78,
+    "text": "SYMMETRIC CIPHER MODEL\nA symmetric encryption scheme has five ingredients\n\nPlaintext: This is the original intelligible message or data that is fed into the algorithm as input.\nEncryption algorithm: The encryption algorithm performs various substitutions and\ntransformations on the plaintext.\nSecret key: The secret key is also input to the encryption algorithm. The key is a value\nindependent of the plaintext. The algorithm will produce a different output depending on\nthe specific key being used at the time."
+  },
+  {
+    "chunk_id": "doc_5e580482_p6_c12",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 6,
+    "chunk_index": 12,
+    "char_count": 572,
+    "word_count": 89,
+    "text": "of the plaintext. The algorithm will produce a different output depending on\nthe specific key being used at the time. The exact substitutions and transformations\nperformed by the algorithm depend on the key.\nCiphertext: This is the scrambled message produced as output. It depends on the plaintext and\nthe secret key. For a given message, two different keys will produce two different ciphertexts.\nThe ciphertext is an apparently random stream of data and, as it stands, is unintelligible.\nDecryption algorithm: This is essentially the encryption algorithm run in reverse."
+  },
+  {
+    "chunk_id": "doc_5e580482_p6_c13",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 6,
+    "chunk_index": 13,
+    "char_count": 571,
+    "word_count": 83,
+    "text": "and, as it stands, is unintelligible.\nDecryption algorithm: This is essentially the encryption algorithm run in reverse. It takes the\nciphertext and the secret key and produces the original plaintext.\nEncryption can be mathematically represented as Y = EK(X)\nDecryption can be mathematically represented as X = DK(Y)\nCryptographic systems are characterized along three independent dimensions:\n1. The type of operations used for transforming plaintext to ciphertext. All encryption\nalgorithms are based on two general principles: substitution, in which each element in the"
+  },
+  {
+    "chunk_id": "doc_5e580482_p6_c14",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 6,
+    "chunk_index": 14,
+    "char_count": 510,
+    "word_count": 76,
+    "text": "ciphertext. All encryption\nalgorithms are based on two general principles: substitution, in which each element in the\nplaintext (bit, letter, group of bits or letters) is mapped into another element, and transposition, in\nwhich elements in the plaintext are rearranged. The fundamental requirement is that no\ninformation be lost (that is, that all operations are reversible). Most systems, referred to as\nproduct systems, involve multiple stages of substitutions and transpositions.\n2. The number of keys used."
+  },
+  {
+    "chunk_id": "doc_5e580482_p6_c15",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 6,
+    "chunk_index": 15,
+    "char_count": 389,
+    "word_count": 61,
+    "text": "referred to as\nproduct systems, involve multiple stages of substitutions and transpositions.\n2. The number of keys used. If both sender and receiver use the same key, the system is\nreferred to as symmetric, single-key, secret-key, or conventional encryption. If the sender and\nreceiver each uses a different key, the system is referred to as asymmetric, two-key, or public-\nkey encryption."
+  },
+  {
+    "chunk_id": "doc_5e580482_p7_c16",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 7,
+    "chunk_index": 16,
+    "char_count": 512,
+    "word_count": 84,
+    "text": "3. The way in which the plaintext is processed. A block cipher processes the input one block\nof elements at a time, producing an output block for each input block. A stream cipher processes\nthe input elements continuously, producing output one element at a time, as it goes along.\n\nCryptanalysis\nBrute-force attack: The attacker tries every possible key on a piece of ciphertext until an\nintelligible translation into plaintext is obtained. On average, half of all possible keys must be\ntried to achieve success."
+  },
+  {
+    "chunk_id": "doc_5e580482_p7_c17",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 7,
+    "chunk_index": 17,
+    "char_count": 526,
+    "word_count": 78,
+    "text": "translation into plaintext is obtained. On average, half of all possible keys must be\ntried to achieve success.\nCiphertext only\nOnly know algorithm & ciphertext are known, cryptanalyst has to find key & plaintext\nKnown plaintext\nknows plaintext/ciphertext pairs encrypted by that source or uses same key or finds\nrelationship b/w plaintext/ciphertext pairs to find plaintext or key\nChosen -Plaintext\nSimilar to known-plaintext attack but in this type of attack plaintext/ciphertext pairs are\nassumed or chosen by cryptanalyst."
+  },
+  {
+    "chunk_id": "doc_5e580482_p7_c18",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 7,
+    "chunk_index": 18,
+    "char_count": 550,
+    "word_count": 77,
+    "text": "to known-plaintext attack but in this type of attack plaintext/ciphertext pairs are\nassumed or chosen by cryptanalyst.\nChosen ciphertext\nSimilar to chosen-plaintext except that ciphertext is chosen and decrypted by\ncryptanalyst.\nAn encryption scheme is unconditionally secure if the ciphertext generated by the\nscheme does not contain enough information to determine uniquely the corresponding plaintext,\nno matter how much ciphertext is available.\nComputaionally Secure\nThe cost of breaking the cipher exceeds the value of the encrypted information."
+  },
+  {
+    "chunk_id": "doc_5e580482_p7_c19",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 7,
+    "chunk_index": 19,
+    "char_count": 583,
+    "word_count": 89,
+    "text": "is available.\nComputaionally Secure\nThe cost of breaking the cipher exceeds the value of the encrypted information. The time\nrequired to break the cipher exceeds the useful lifetime of the information\n\nClassical Encryption Techniques\nSubstitution Techniques\nWhere letters of plaintext are replaced by other letters or by numbers or symbols or if\nplaintext is viewed as a sequence of bits, then substitution involves replacing plaintext bit\npatterns with ciphertext bit patterns\n1) Caesar Cipher\nThe earliest known use of a substitution cipher, and the simplest, was by Julius Caesar."
+  },
+  {
+    "chunk_id": "doc_5e580482_p7_c20",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 7,
+    "chunk_index": 20,
+    "char_count": 413,
+    "word_count": 76,
+    "text": "bit patterns\n1) Caesar Cipher\nThe earliest known use of a substitution cipher, and the simplest, was by Julius Caesar.\nThe Caesar cipher involves replacing each letter of the alphabet with the letter standing\nthree places further down the alphabet. For example:\nplain: meet me after the toga party\ncipher: PHHW PH DIWHU WKH WRJD SDUWB\n\nEncryption c = E(p) = (p + k) mod (26)\nDecryption p = D(c) = (c – k) mod (26)"
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c21",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 21,
+    "char_count": 551,
+    "word_count": 131,
+    "text": "A character in the plaintext is always changed to same character in the ciphetext regardless\nof its position.\nEx: Ceasar Cipher\nHAVECAR\nI b w f d b s\n\nplain: a b c d e f g h i j k l m n o p q r s t u v w x y z\ncipher: D E F G H I J K L M N O P Q R S T U V W X Y Z A B C\nIf, instead, the \"cipher\" line can be any permutation of the 26 alphabetic characters, then\nthere are 26! or greater than 4 * 1026 possible keys. This is 10 orders of magnitude greater than\nthe key space for DES and would seem to eliminate brute-force techniques for cryptanalysis."
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c22",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 22,
+    "char_count": 489,
+    "word_count": 75,
+    "text": "of magnitude greater than\nthe key space for DES and would seem to eliminate brute-force techniques for cryptanalysis.\nSuch an approach is referred to as a monoalphabetic substitution cipher, because a single\ncipher alphabet (mapping from plain alphabet to cipher alphabet) is used per message. There is,\nhowever, another line of attack. If the cryptanalyst knows the nature of the plaintext (e.g.,\nnoncompressed English text), then the analyst can exploit the regularities of the language."
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c23",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 23,
+    "char_count": 574,
+    "word_count": 79,
+    "text": "of the plaintext (e.g.,\nnoncompressed English text), then the analyst can exploit the regularities of the language. To see\nhow such a cryptanalysis might proceed, we give a partial example here that is adapted from one\nin [SINK66]. The ciphertext to be solved is:\nUZQSOVUOHXMOPVGPOZPEVSGZWSZOPFPESXUDBMETSXAIZ\nVUEPHZHMDZSHZOWSFPAPPDTSVPQUZWYMXUZUHSX\nEPYEPOPDZSZUFPOMBZWPFUPZHMDJUDTMOHMQ\nAs a first step, the relative frequency of the letters can be determined and compared to a standard\nfrequency distribution for English, such as is shown in Figure 2.5 (based on [LEWA00])."
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c24",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 24,
+    "char_count": 543,
+    "word_count": 94,
+    "text": "and compared to a standard\nfrequency distribution for English, such as is shown in Figure 2.5 (based on [LEWA00]). If the\nmessage were long enough, this technique alone might be sufficient, but because this is a\nrelatively short message, we cannot expect an exact match. In any case, the relative frequency of\nthe letters in the ciphertext (in percentages) are as follows:\n\nComparing this breakdown with Figure 2.5, it seems likely that cipher letters P and Z are the\nequivalents of plain letters e and t, but it is not certain which is which."
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c25",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 25,
+    "char_count": 574,
+    "word_count": 116,
+    "text": "likely that cipher letters P and Z are the\nequivalents of plain letters e and t, but it is not certain which is which. The letters S, U, O, M,\nand H are all of relatively high frequency and probably correspond to plain letters from the set\n{a, h, i, n, o, r, s}. The letters with the lowest frequencies (namely, A, B, G, Y, I, J) are likely\nincluded in the set {b, j, k, q, v, x, z}. There are a number of ways to proceed at this point. We\ncould make some tentative assignments and start to fill in the plaintext to see if it looks like a\nreasonable \"skeleton\" of a message."
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c26",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 26,
+    "char_count": 560,
+    "word_count": 97,
+    "text": "tentative assignments and start to fill in the plaintext to see if it looks like a\nreasonable \"skeleton\" of a message. A more systematic approach is to look for other regularities.\nFor example, certain words may be known to be in the text. Or we could look for repeating\nsequences of cipher letters and try to deduce their plaintext equivalents. A powerful tool is to\nlook at the frequency of two-letter combinations, known as digrams. A table similar to Figure 2.5\ncould be drawn up showing the relative frequency of digrams. Themost common such digram is\nth."
+  },
+  {
+    "chunk_id": "doc_5e580482_p8_c27",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 8,
+    "chunk_index": 27,
+    "char_count": 390,
+    "word_count": 72,
+    "text": "similar to Figure 2.5\ncould be drawn up showing the relative frequency of digrams. Themost common such digram is\nth. In our ciphertext, the most common digram is ZW, which appears three times. So we make\nthe correspondence of Z with t and W with h. Then, by our earlier hypothesis, we can equate P\nwith e. Now notice that the sequence ZWP appears in the ciphertext, and we can now translate"
+  },
+  {
+    "chunk_id": "doc_5e580482_p9_c28",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 9,
+    "chunk_index": 28,
+    "char_count": 551,
+    "word_count": 99,
+    "text": "that sequence as \"the.\" This is the most frequent trigram (three-letter combination) in English,\nwhich seems to indicate that we are on the right track. Next, notice the sequence ZWSZ in the\nfirst line. We do not know that these four letters form a complete word, but if they do, it is of the\nform th_t. Therefore, S equates with a. So far, then, we have:\n\nUZQSOVUOHXMOPVGPOZPEVSGZWSZOPFPESXUDBMETSXAIZ\nt a e e te a that e e a a\nVUEPHZHMDZSHZOWSFPAPPDTSVPQUZWYMXUZUHSX\ne t ta t ha e ee a e th t a\nEPYEPOPDZSZUFPOMBZWPFUPZHMDJUDTMOHMQ\ne e e tat e the t"
+  },
+  {
+    "chunk_id": "doc_5e580482_p9_c29",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 9,
+    "chunk_index": 29,
+    "char_count": 588,
+    "word_count": 99,
+    "text": "e t ta t ha e ee a e th t a\nEPYEPOPDZSZUFPOMBZWPFUPZHMDJUDTMOHMQ\ne e e tat e the t\nOnly four letters have been identified, but already we have quite a bit of the message. Continued\nanalysis of frequencies plus trial and error should easily yield a solution from this point. The\ncomplete plaintext, with spaces added between words, follows: it was disclosed yesterday that\nseveral informal but direct contacts have been made with political representatives of the viet\ncong in moscow\nMonoalphabetic ciphers are easy to break because they reflect the frequency data of the\noriginal alphabet."
+  },
+  {
+    "chunk_id": "doc_5e580482_p9_c30",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 9,
+    "chunk_index": 30,
+    "char_count": 547,
+    "word_count": 86,
+    "text": "in moscow\nMonoalphabetic ciphers are easy to break because they reflect the frequency data of the\noriginal alphabet. A countermeasure is to provide multiple substitutes, known as homophones,\nfor a single letter. For example, the letter e could be assigned a number of different cipher\nsymbols, such as 16, 74, 35, and 21, with each homophone used in rotation, or randomly. If the\nnumber of symbols assigned to each letter is proportional to the relative frequency of that letter,\nthen single-letter frequency information is completely obliterated."
+  },
+  {
+    "chunk_id": "doc_5e580482_p9_c31",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 9,
+    "chunk_index": 31,
+    "char_count": 547,
+    "word_count": 74,
+    "text": "to the relative frequency of that letter,\nthen single-letter frequency information is completely obliterated. The great mathematician Carl\nFriedrich Gauss believed that he had devised an unbreakable cipher using homophones.\nHowever, even with homophones, each element of plaintext affects only one element of\nciphertext, and multiple-letter patterns (e.g., digram frequencies) still survive in the ciphertext,\nmaking cryptanalysis relatively straightforward.\nTwo principal methods are used in substitution ciphers to lessen the extent to which the"
+  },
+  {
+    "chunk_id": "doc_5e580482_p9_c32",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 9,
+    "chunk_index": 32,
+    "char_count": 483,
+    "word_count": 80,
+    "text": "relatively straightforward.\nTwo principal methods are used in substitution ciphers to lessen the extent to which the\nstructure of the plaintext survives in the ciphertext: One approach is to encrypt multiple letters of\nplaintext, and the other is to use multiple cipher alphabets.\n\nPlayfair Cipher\nThe Playfair algorithm is based on the use of a 5 ¥ 5 matrix of letters constructed using a\nkeyword. Here is an example, solved by Lord Peter Wimsey in Dorothy Sayers's Have His\nCarcase"
+  },
+  {
+    "chunk_id": "doc_5e580482_p10_c33",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 10,
+    "chunk_index": 33,
+    "char_count": 550,
+    "word_count": 100,
+    "text": "In this case, the keyword is monarchy. The matrix is constructed by filling in the letters of the\nkeyword (minus duplicates) from left to right and from top to bottom, and then filling in the\nremainder of the matrix with the remaining letters in alphabetic order. The letters I and J count as\none letter. Plaintext is encrypted two letters at a time, according to the following rules: 1.\nRepeating plaintext letters that would fall in the same pair are separated with a filler letter, such\nas x, so that balloon would be enciphered as ba lx lo on.\n2."
+  },
+  {
+    "chunk_id": "doc_5e580482_p10_c34",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 10,
+    "chunk_index": 34,
+    "char_count": 516,
+    "word_count": 98,
+    "text": "in the same pair are separated with a filler letter, such\nas x, so that balloon would be enciphered as ba lx lo on.\n2. Plaintext letters that fall in the same row of the matrix are each replaced by the letter to the\nright, with the first element of the row circularly following the last. For example, ar is encrypted\nas RM.\n3. Plaintext letters that fall in the same column are each replaced by the letter beneath, with\nthe top element of the row circularly following the last. For example, mu is encrypted as CM.\n4."
+  },
+  {
+    "chunk_id": "doc_5e580482_p10_c35",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 10,
+    "chunk_index": 35,
+    "char_count": 329,
+    "word_count": 59,
+    "text": "letter beneath, with\nthe top element of the row circularly following the last. For example, mu is encrypted as CM.\n4. Otherwise, each plaintext letter is replaced by the letter that lies in its own row and the column\noccupied by the other plaintext letter. Thus, hs becomes BP and ea becomes IM (or JM, as the\nencipherer wishes)."
+  },
+  {
+    "chunk_id": "doc_5e580482_p11_c36",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 11,
+    "chunk_index": 36,
+    "char_count": 599,
+    "word_count": 113,
+    "text": "Hill Cipher:\nThe Hill cipher is an example of a block cipher. A block cipher is a cipher in which groups of letters\nAre Enciphered together in equal length blocks. The Hill cipher was developed by Lester Hill and\nintroduced in an article published in 1929[1].\nExample\nEncipher\nIn order to encrypt a message using the Hill cipher, the sender and receiver must first agree upon a\nkey matrix A of size n x n. Amust be invertible mod 26. The plaintext will then be enciphered in blocks\nof size n. In the following example A is a 2 x 2 matrix and the message will be enciphered in\nblocks of 2 characters."
+  },
+  {
+    "chunk_id": "doc_5e580482_p11_c37",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 11,
+    "chunk_index": 37,
+    "char_count": 541,
+    "word_count": 108,
+    "text": "of size n. In the following example A is a 2 x 2 matrix and the message will be enciphered in\nblocks of 2 characters.\nKey Matrix: A =\n\nMessage: MISSISSIPPI\nThe first block MI corresponds to the matrix\n. The sender will then calculate:\nA\n=\n(mod 26)\nThe first two letters of the ciphertext correspond to 2,8 and are therefore CI. This step is repeated\nfor the entire plaintext. If there are not enough letters to form blocks of 2, pad the message with some\nletter, say Z.\nThe message:\nMI SS IS SI PP IK\nwill be enciphered as:\nCI KK GE UW ER OY"
+  },
+  {
+    "chunk_id": "doc_5e580482_p11_c38",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 11,
+    "chunk_index": 38,
+    "char_count": 324,
+    "word_count": 65,
+    "text": "of 2, pad the message with some\nletter, say Z.\nThe message:\nMI SS IS SI PP IK\nwill be enciphered as:\nCI KK GE UW ER OY\nNotice that the repeated digraphs IS, SS and repeated letters S and P in the plaintext are masked\nusing the Hill cipher.\n\nDecipher\nTo decipher a message, first calculate the inverse of the key A.\n\n(mod 26)"
+  },
+  {
+    "chunk_id": "doc_5e580482_p12_c39",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 12,
+    "chunk_index": 39,
+    "char_count": 540,
+    "word_count": 98,
+    "text": "Then multiply the inverse of the key by each pair of ciphertext letters (mod 26) to recover the\noriginal text.\n\nKey Matrix: A =\n\nEncrypted Message: CIKKGEUWEROY\nThe receiver will calculate:\nA -1\n=\n(mod 26)\nto decrypt the message. The first two letters are 12, 8 which correspond to M and I. The receiver\nwill repeat this step for every pair of letters in the ciphertext to recover the original message\nMISSISSIPPIK.\nTo use a Hill cipher with different block size the number of rows and columns in matrix A should\nbe equal to the block size."
+  },
+  {
+    "chunk_id": "doc_5e580482_p12_c40",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 12,
+    "chunk_index": 40,
+    "char_count": 574,
+    "word_count": 96,
+    "text": "a Hill cipher with different block size the number of rows and columns in matrix A should\nbe equal to the block size. For example if the block size is 4 the A should be a matrix of size 4 x 4.\n\nPolyalphabetic Ciphers\nAnother way to improve on the simple monoalphabetic technique is to use different monoalphabetic\nsubstitutions as one proceeds through the plaintext message. The general name for this approach is\npolyalphabetic substitution cipher. All these techniques have the following features in common:\n1. A set of related monoalphabetic substitution rules is used.\n2."
+  },
+  {
+    "chunk_id": "doc_5e580482_p12_c41",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 12,
+    "chunk_index": 41,
+    "char_count": 538,
+    "word_count": 88,
+    "text": "techniques have the following features in common:\n1. A set of related monoalphabetic substitution rules is used.\n2. A key determines which particular rule is chosen for a given transformation.\nThe best-known, and one of the simplest, such algorithms is referred to as the Vigenère cipher. In this\nscheme, the set of related monoalphabetic substitution rules consists of the 26. Caesar ciphers, with\nshifts of 0 through 25. Each cipher is denoted by a key letter, which is the ciphertext letter that substitutes\nfor the plaintext letter a."
+  },
+  {
+    "chunk_id": "doc_5e580482_p12_c42",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 12,
+    "chunk_index": 42,
+    "char_count": 501,
+    "word_count": 93,
+    "text": "25. Each cipher is denoted by a key letter, which is the ciphertext letter that substitutes\nfor the plaintext letter a. Thus, a Caesar cipher with a shift of 3 is denoted by the key value d.\n\nTo encrypt a message, a key is needed that is as long as the message. Usually, the key is a\nDecryption is equally simple. The key letter again identifies the row. The position of the\nciphertext letter in that row determines the column, and the plaintext letter is at the top of that\ncolumn. repeating keyword."
+  },
+  {
+    "chunk_id": "doc_5e580482_p12_c43",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 12,
+    "chunk_index": 43,
+    "char_count": 534,
+    "word_count": 78,
+    "text": "letter in that row determines the column, and the plaintext letter is at the top of that\ncolumn. repeating keyword. For example, if the keyword is deceptive, the message \"we are\ndiscovered save yourself\" is encrypted as follows:\nkey: deceptivedeceptivedeceptive\nplaintext: wearediscoveredsaveyourself\nciphertext: ZICVTWQNGRZGVTWAVZHCQYGLMGJ\n\nThe periodic nature of the keyword can be eliminated by using a nonrepeating keyword that is as\nlong as the message itself. Vigenère proposed what is referred to as an autokey system, in which"
+  },
+  {
+    "chunk_id": "doc_5e580482_p12_c44",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 12,
+    "chunk_index": 44,
+    "char_count": 243,
+    "word_count": 39,
+    "text": "keyword that is as\nlong as the message itself. Vigenère proposed what is referred to as an autokey system, in which\na keyword is concatenated with the plaintext itself to provide a running key. For our example:\nkey: deceptivewearediscoveredsav"
+  },
+  {
+    "chunk_id": "doc_5e580482_p13_c45",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 13,
+    "chunk_index": 45,
+    "char_count": 499,
+    "word_count": 72,
+    "text": "plaintext: wearediscoveredsaveyourself\nciphertext: ZICVTWQNGKZEIIGASXSTSLVVWLA\n\nEven this scheme is vulnerable to cryptanalysis. Because the key and the plaintext share the same\nfrequency distribution of letters, a statistical technique can be applied. For example, e enciphered\nby e, by Figure 2.5, can be expected to occur with a frequency of (0.127)2 ª 0.016, whereas t\nenciphered by t would occur only about half as often. These regularities can be exploited to\nachieve successful cryptanalysis."
+  },
+  {
+    "chunk_id": "doc_5e580482_p13_c46",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 13,
+    "chunk_index": 46,
+    "char_count": 584,
+    "word_count": 104,
+    "text": "by t would occur only about half as often. These regularities can be exploited to\nachieve successful cryptanalysis.\n\nVERNAM CIPHER:\nThe ultimate defense against such a cryptanalysis is to choose a keyword that is as long as the\nplaintext and has no statistical relationship to it. Such a system was introduced by an AT&T\nengineer named Gilbert Vernam in 1918. His system works on binary data rather than letters.\nThe system can be expressed succinctly as follows:\nCi = pi XOR ki\nwhere\npi = ith binary digit of plaintext\nki = ith binary digit of key\nCi = ith binary digit of ciphertext"
+  },
+  {
+    "chunk_id": "doc_5e580482_p13_c47",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 13,
+    "chunk_index": 47,
+    "char_count": 583,
+    "word_count": 108,
+    "text": "= pi XOR ki\nwhere\npi = ith binary digit of plaintext\nki = ith binary digit of key\nCi = ith binary digit of ciphertext\nxor = exclusive-or (XOR) operation\nThus, the ciphertext is generated by performing the bitwise XOR of the plaintext and the key.\nBecause of the properties of the XOR, decryption simply involves the same bitwise operation:\npi = Ci XOR ki\nThe essence of this technique is the means of construction of the key. Vernam proposed the use\nof a running loop of tape that eventually repeated the key, so that in fact the system worked with\na very long but repeating keyword."
+  },
+  {
+    "chunk_id": "doc_5e580482_p13_c48",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 13,
+    "chunk_index": 48,
+    "char_count": 555,
+    "word_count": 89,
+    "text": "loop of tape that eventually repeated the key, so that in fact the system worked with\na very long but repeating keyword. Although such a scheme, with a long key, presents\nformidable cryptanalytic difficulties, it can be broken with sufficient ciphertext, the use of\nknown or probable plaintext sequences, or both.\n\nOne-Time Pad\nAn Army Signal Corp officer, Joseph Mauborgne, proposed an improvement to the Vernam\ncipher that yields the ultimate in security. Mauborgne suggested using a random key that\nwastruly as long as the message, with no repetitions."
+  },
+  {
+    "chunk_id": "doc_5e580482_p13_c49",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 13,
+    "chunk_index": 49,
+    "char_count": 543,
+    "word_count": 75,
+    "text": "ultimate in security. Mauborgne suggested using a random key that\nwastruly as long as the message, with no repetitions. Such a scheme, known as a one-time pad,\nis unbreakable. It produces random output that bears no statistical relationship to the plaintext.\n\nciphertext: ANKYODKYUREPFJBYOJDSPLREYIUNOFDOIUERFPLUYTS\nkey: pxlmvmsydoftyrvzwc tnlebnecvgdupahfzzlmnyih\nplaintext: mr mustard with the candlestick in the hall\n\nTRANSPOSITION TECHNIQUES\nThe simplest such cipher is the rail fence technique, in which the plaintext is written down as a"
+  },
+  {
+    "chunk_id": "doc_5e580482_p13_c50",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 13,
+    "chunk_index": 50,
+    "char_count": 339,
+    "word_count": 77,
+    "text": "TECHNIQUES\nThe simplest such cipher is the rail fence technique, in which the plaintext is written down as a\nsequence of diagonals and then read off as a sequence of rows. For example, to encipher the\nmessage \"meet me after the toga party\" with a rail fence of depth 2, we write the following:\nm e m a t r h t g p r y\ne t e f e t e o a a t"
+  },
+  {
+    "chunk_id": "doc_5e580482_p14_c51",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 14,
+    "chunk_index": 51,
+    "char_count": 578,
+    "word_count": 114,
+    "text": "The encrypted message is:\nMEMATRHTGPRYETEFETEOAAT\nThis sort of thing would be trivial to cryptanalyze. A more complex scheme is to write the\nmessage in a rectangle, row by row, and read the message off, column by column, but permute\nthe order of the columns. The order of the columns then becomes the key to the algorithm. For\nexample:\nKey: 3 4 2 1 5 6 7\nPlaintext: a t t a c k p\no s t p o n e\nd u n t i l t\nw o a m x y z\nCiphertext: TTNAAPTMTSUOAODWCOIXKNLYPETZ\n\nThe transposition cipher can be made significantly more secure by performing more than one\nstage of transposition."
+  },
+  {
+    "chunk_id": "doc_5e580482_p14_c52",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 14,
+    "chunk_index": 52,
+    "char_count": 577,
+    "word_count": 109,
+    "text": "The transposition cipher can be made significantly more secure by performing more than one\nstage of transposition. The result is a more complex permutation that is not easily reconstructed.\nThus, if the foregoing message is re-encrypted using the same algorithm:\nKey: 3 4 2 1 5 6 7\nInput: t t n a a p t\nm t s u o a o\nd w c o i x k\nn l y p e t z\nOutput: NSCYAUOPTTWLTMDNAOIEPAXTTOKZ\n\nROTOR MACHINES\n\nThe basic principle of the rotor machine is illustrated in Figure 2.7. The machine consists of a set\nof independently rotating cylinders through which electrical pulses can flow."
+  },
+  {
+    "chunk_id": "doc_5e580482_p14_c53",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 14,
+    "chunk_index": 53,
+    "char_count": 520,
+    "word_count": 86,
+    "text": "Figure 2.7. The machine consists of a set\nof independently rotating cylinders through which electrical pulses can flow. Each cylinder has\n26 input pins and 26 output pins, with internal wiring that connects each input pin to a unique\noutput pin. For simplicity, only three of the internal connections in each cylinder are shown.\nIf we associate each input and output pin with a letter of the alphabet, then a single cylinder\ndefines a monoalphabetic substitution. For example, in Figure 2.7, if an operator depresses the"
+  },
+  {
+    "chunk_id": "doc_5e580482_p14_c54",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 14,
+    "chunk_index": 54,
+    "char_count": 283,
+    "word_count": 47,
+    "text": "then a single cylinder\ndefines a monoalphabetic substitution. For example, in Figure 2.7, if an operator depresses the\nkey for the letter A, an electric signal is applied to the first pin of the first cylinder and flows\nthrough the internal connection to the twenty-fifth output pin."
+  },
+  {
+    "chunk_id": "doc_5e580482_p15_c55",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 15,
+    "chunk_index": 55,
+    "char_count": 588,
+    "word_count": 94,
+    "text": "STEGANOGRAPHY\nA simple form of steganography, but one that is time-consuming to construct, is one in which an\narrangement of words or letters within an apparently innocuous text spells out the real message.\nFor example, the sequence of first letters of each word of the overall message spells out the\nhidden message.\n\nVarious other techniques have been used historically; some examples are the following\nCharacter marking: Selected letters of printed or typewritten text are overwritten in pencil. The\nmarks are ordinarily not visible unless the paper is held at an angle to bright light."
+  },
+  {
+    "chunk_id": "doc_5e580482_p15_c56",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 15,
+    "chunk_index": 56,
+    "char_count": 558,
+    "word_count": 99,
+    "text": "are overwritten in pencil. The\nmarks are ordinarily not visible unless the paper is held at an angle to bright light.\n• Invisible ink: A number of substances can be used for writing but leave no visible trace until\nheat or some chemical is applied to the paper.\n• Pin punctures: Small pin punctures on selected letters are ordinarily not visible unless the\npaper is held up in front of a light.\n• Typewriter correction ribbon: Used between lines typed with a black ribbon, the results of\ntyping with the correction tape are visible only under a strong light."
+  },
+  {
+    "chunk_id": "doc_5e580482_p15_c57",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 15,
+    "chunk_index": 57,
+    "char_count": 541,
+    "word_count": 88,
+    "text": "lines typed with a black ribbon, the results of\ntyping with the correction tape are visible only under a strong light.\n\nBlock vs Stream Ciphers:\nBlock ciphers process messages in blocks, each of which is then en/decrypted like a substitution\non very big characters 64-bits or more\nstream ciphers process messages a bit or byte at a time when en/decrypting many current\nciphers are block ciphers broader range of applications.\n\nBlock Cipher Principles:\nMost symmetric block ciphers are based on a Feistel Cipher Structure needed since must be"
+  },
+  {
+    "chunk_id": "doc_5e580482_p15_c58",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 15,
+    "chunk_index": 58,
+    "char_count": 424,
+    "word_count": 65,
+    "text": "Block Cipher Principles:\nMost symmetric block ciphers are based on a Feistel Cipher Structure needed since must be\nable to decrypt ciphertext to recover messages efficiently block ciphers look like an extremely\nlarge substitution would need table of 264 entries for a 64-bit block .Instead create from smaller\nbuilding blocks using idea of a product cipher\n\nFeistel Cipher Structure:\nHorst Feistel devised the feistel cipher"
+  },
+  {
+    "chunk_id": "doc_5e580482_p16_c59",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 16,
+    "chunk_index": 59,
+    "char_count": 576,
+    "word_count": 94,
+    "text": "⚫ based on concept of invertible product cipher partitions input block into two\nhalves\n⚫ process through multiple rounds which\n⚫ perform a substitution on left data half\n⚫ based on round function of right half & subkey\n⚫ then have permutation swapping halves implements Shannon’s S-P net concept.\n\nFeistel Cipher Design Elements:\n➢ block size\n➢ key size\n➢ number of rounds\n➢ subkey generation algorithm\n➢ round function\n➢ fast software en/decryption\n➢ ease of analysis.\n\nSimplified – DES\nS-DES is a simplified version of the well-know DES (Data Encryption Standard) algorithm."
+  },
+  {
+    "chunk_id": "doc_5e580482_p16_c60",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 16,
+    "chunk_index": 60,
+    "char_count": 433,
+    "word_count": 66,
+    "text": "of analysis.\n\nSimplified – DES\nS-DES is a simplified version of the well-know DES (Data Encryption Standard) algorithm. It\nclosely resembles the real thing, with smaller parameters, to facilitate operation by hand for\npedagogical purposes. It is not intended as a real encryption tool, rather as a teaching tool. All\nconventional encryption algorithms are based on two kinds of manipulation of the data:\nsubstitution and permutation."
+  },
+  {
+    "chunk_id": "doc_5e580482_p17_c61",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 17,
+    "chunk_index": 61,
+    "char_count": 529,
+    "word_count": 92,
+    "text": "Substitution: each element of the plaintext is mapped into another element.\nPermutation: the elements in the plaintext are rearranged. Permutation is also called\ntransposition.\nSubstitution examples:\nSuppose that the 16 4-bit binary numbers are to be replaced by 2-bit values to which the\nfollowing table corresponds them.\n0000 01\n0001 11\n0010 00\n0011 10\n0100 11\n0101 01\n0110 10\n0111 00\n1000 00\n1001 11\n1010 10\n1011 01\n1100 01\n1101 11\n1110 11\n1111 10\nThat constitutes a substitution cipher. Note it substitutes only 2 bits for 4."
+  },
+  {
+    "chunk_id": "doc_5e580482_p17_c62",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 17,
+    "chunk_index": 62,
+    "char_count": 486,
+    "word_count": 90,
+    "text": "1011 01\n1100 01\n1101 11\n1110 11\n1111 10\nThat constitutes a substitution cipher. Note it substitutes only 2 bits for 4. Many ciphers produce\na ciphertext block of length equal to the plaintext block on which they operate. Those that do are\ncalled \"block ciphers.\" Or, consider the Caesar cipher, wherein each letter of the alphabet is to be\nreplaced by the letter that follows it 3 positions later in the alphabet. A replaced by D, B by E, C\nby F, and so on. Another substitution cipher."
+  },
+  {
+    "chunk_id": "doc_5e580482_p17_c63",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 17,
+    "chunk_index": 63,
+    "char_count": 517,
+    "word_count": 96,
+    "text": "follows it 3 positions later in the alphabet. A replaced by D, B by E, C\nby F, and so on. Another substitution cipher.\nPermutation example:\nSuppose that the bits of a 4-bit binary number are to be re-ordered (or \"transposed,\" or\n\"permuted\") such that the 2nd is promoted to 1st position, the 4th to 2nd. The 3rd is left alone,\nwhile the 1st is demoted to 4th. Then the 16 4-bit binary numbers, left column, get rearranged to\nthe numbers shown, right column.\n0000 0000\n0001 0100\n0010 0010\n0011 0110\n0100 1000\n0101 1100"
+  },
+  {
+    "chunk_id": "doc_5e580482_p18_c64",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 18,
+    "chunk_index": 64,
+    "char_count": 589,
+    "word_count": 111,
+    "text": "0110 1010\n0111 1110\n1000 0001\n1001 0101\n1010 0011\n1011 0111\n1100 1001\n1101 1101\n1110 1011\n1111 1111\nThis permutation can be represented as \"permutation P\"\nP\n2 4 3 1\nThe numbers identify a bit from the input, and the table shows them as they are to be sequenced\nin the output. So given an input, pluck its second bit-- be it 1 or 0-- and write it down as the\noutput's first bit. The input's 4th bit becomes the output's 2nd, and so on.\nMost algorithms use both substitutions and permutations in combination, along with bitwise\noperations (e.g., XOR), and cascade them in a series of stages."
+  },
+  {
+    "chunk_id": "doc_5e580482_p18_c65",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 18,
+    "chunk_index": 65,
+    "char_count": 169,
+    "word_count": 28,
+    "text": "and permutations in combination, along with bitwise\noperations (e.g., XOR), and cascade them in a series of stages. Here is a diagram of the\noperational stages of S-DES."
+  },
+  {
+    "chunk_id": "doc_5e580482_p19_c66",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 19,
+    "chunk_index": 66,
+    "char_count": 547,
+    "word_count": 97,
+    "text": "Fixed Permutations used in S-DES:\nS-DES involves several fixed operations involving particular permutations or other kinds of\noperators. It starts by using the following 8-bit permutation, its \"initial permutation,\" hence\ndubbed IP:\nIP\n2 6 3 1 4 8 5 7\nS-DES also needs to make use of its inverse. Writing an inverse can be a little tricky. The inverse\nof a permutation is the one that \"puts the bits back\" where they came from. Given the output of\nthe above permutation, since its 1st bit was originally (in the input) the 2nd bit, we construct an"
+  },
+  {
+    "chunk_id": "doc_5e580482_p19_c67",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 19,
+    "chunk_index": 67,
+    "char_count": 571,
+    "word_count": 103,
+    "text": "Given the output of\nthe above permutation, since its 1st bit was originally (in the input) the 2nd bit, we construct an\ninverse whose output's 2nd bit shall be its input's 1st.\nIP-1 (reverse permutation, under\nconstruction)\n1\nIf we start with some input and subject it to IP, then take that result and subject it to IP-1, the\noriginal 2nd bit will have been \"dislodged\" to 1st position, but then \"relodged\" back to 2nd\nposition.\nSimilarly, since the the IP output's 2nd bit used to be the input's 6th, we need an inverse\npermutation whose 6th bit will be its input's 2nd."
+  },
+  {
+    "chunk_id": "doc_5e580482_p19_c68",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 19,
+    "chunk_index": 68,
+    "char_count": 565,
+    "word_count": 102,
+    "text": "IP output's 2nd bit used to be the input's 6th, we need an inverse\npermutation whose 6th bit will be its input's 2nd.\nIP-1 (reverse permutation, under\nconstruction)\n1 2\nThe original input's 6th bit travels to 2nd position under IP. Then that 2nd bit travels (back) to\n6th position under IP-1.\nProceeding this way for the rest of the bits, the entire inverse permutation becomes:\nIP-1\n4 1 3 5 7 2 8 6\nS-DES uses an \"expansion\" permutation whereby 2 separate permutations are applied to a 4-bit\nnumber, and the 2 results pasted together to form an 8-bit final output."
+  },
+  {
+    "chunk_id": "doc_5e580482_p20_c69",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 20,
+    "chunk_index": 69,
+    "char_count": 575,
+    "word_count": 153,
+    "text": "E/P\n4 1 2 3 2 3 4 1\nIt also employs a 4-bit permutation P4:\nP4\n2 4 3 1\nAnd it uses two so-called s-boxes, S0 and S1. Here is S0:\nS0 =\nc0 c1 c2 c3\nr0 1 0 3 2\nr1 3 2 1 0\nr2 0 2 1 3\nr3 3 1 3 2\nAnd here is S1:\nS1 =\nc0 c1 c2 c3\nr0 0 1 2 3\nr1 2 0 1 3\nr2 3 0 1 0\nr3 2 1 0 3\nFinally, it uses a swap operation called SW, wherein the right and left 4 bits of a byte are\nswapped. This is a permutation, and can be represented as such:\nSW\n5 6 7 8 1 2 3 4\nThese seven items, IP, IP-1, E/P, P4, S0, S1, and SW are invariant elements of S-DES. They are\nindependent of its key and its input."
+  },
+  {
+    "chunk_id": "doc_5e580482_p20_c70",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 20,
+    "chunk_index": 70,
+    "char_count": 500,
+    "word_count": 86,
+    "text": "items, IP, IP-1, E/P, P4, S0, S1, and SW are invariant elements of S-DES. They are\nindependent of its key and its input. Below is a diagram of S-DES's operation when encrypting a\nbyte of plaintext. It corresponds to the leftmost column of the previous Figure 3.1, depicting the\nencryption process, with Figure 3.1's mysterious fK opened up and revealed in the gray boxes.\nThe encircled plus sign symbolizes binary XOR. Notice the appearance at some stage in the\ndiagram of each of the seven elements."
+  },
+  {
+    "chunk_id": "doc_5e580482_p21_c71",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 21,
+    "chunk_index": 71,
+    "char_count": 525,
+    "word_count": 97,
+    "text": "Notice also the presence of two other inputs to the process, K1 and K2. They are \"subkeys.\" S-\nDES has a particular, single \"main\" key. Processing it by a set formula derives from it these two\nsubkeys. So they vary. They are both, always 8 bits but their value depends on what value is\nchosen for the main key.\nDES:\nDES (and most of the other major symmetric ciphers) is based on a cipher known as the\nFeistel block cipher. This was a block cipher developed by the IBM cryptography researcher\nHorst Feistel in the early 70’s."
+  },
+  {
+    "chunk_id": "doc_5e580482_p21_c72",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 21,
+    "chunk_index": 72,
+    "char_count": 556,
+    "word_count": 89,
+    "text": "block cipher. This was a block cipher developed by the IBM cryptography researcher\nHorst Feistel in the early 70’s. It consists of a number of rounds where each round contains bit-\nshuffling, non-linear substitutions (S-boxes) and exclusive OR operations. Most symmetric\nencryption schemes today are based on this structure (known as a feistel network). As with most\nencryption schemes, DES expects two inputs - the plaintext to be encrypted and the secret key.\nThe manner in which the plaintext is accepted, and the key arrangement used for encryption and"
+  },
+  {
+    "chunk_id": "doc_5e580482_p21_c73",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 21,
+    "chunk_index": 73,
+    "char_count": 509,
+    "word_count": 94,
+    "text": "and the secret key.\nThe manner in which the plaintext is accepted, and the key arrangement used for encryption and\ndecryption, both determine the type of cipher it is. DES is therefore a symmetric, 64 bit block\ncipher as it uses the same key for both encryption and decryption and only operates on 64 bit\nblocks of data at a time5 (be they plaintext or ciphertext). The key size used is 56 bits, however a\n64 bit (or eight-byte) key is actually input. The least significant bit of each byte is either used for"
+  },
+  {
+    "chunk_id": "doc_5e580482_p22_c74",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 22,
+    "chunk_index": 74,
+    "char_count": 546,
+    "word_count": 95,
+    "text": "parity (odd for DES) or set arbitrarily and does not increase the security in any way. All blocks\nare numbered from left to right which makes the eight bit of each byte the parity bit. Once a\nplain-text message is received to be encrypted, it is arranged into 64 bit blocks required for input.\nIf the number of bits in the message is not evenly divisible by 64, then the last block will be\npadded. Multiple permutations and substitutions are incorporated throughout in order to increase\nthe difficulty of performing a cryptanalysis on the cipher."
+  },
+  {
+    "chunk_id": "doc_5e580482_p22_c75",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 22,
+    "chunk_index": 75,
+    "char_count": 533,
+    "word_count": 86,
+    "text": "are incorporated throughout in order to increase\nthe difficulty of performing a cryptanalysis on the cipher. However, it is generally accepted that\nthe initial and final permutations offer little or no contribution to the security of DES and in fact\nsome software implementations omit them (although strictly speaking these are not DES as they\ndo not adhere to Overall structure Figure 2.2 shows the sequence of events that occur during an\nencryption operation. DES performs an initial permutation on the entire 64 bit block of data."
+  },
+  {
+    "chunk_id": "doc_5e580482_p22_c76",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 22,
+    "chunk_index": 76,
+    "char_count": 559,
+    "word_count": 99,
+    "text": "that occur during an\nencryption operation. DES performs an initial permutation on the entire 64 bit block of data. It is\nthen split into 2, 32 bit sub-blocks, Li and Ri which are then passed into what is known as a\nround (see figure 2.3), of which there are 16 (the subscript i in Li and Ri indicates the current\nround). Each of the rounds are identical and the effects of increasing their number is twofold -\nthe algorithms security is increased and its temporal efficiency decreased. Clearly these are two\nconflicting outcomes and a compromise must be made."
+  },
+  {
+    "chunk_id": "doc_5e580482_p22_c77",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 22,
+    "chunk_index": 77,
+    "char_count": 560,
+    "word_count": 95,
+    "text": "and its temporal efficiency decreased. Clearly these are two\nconflicting outcomes and a compromise must be made. For DES the number chosen was 16,\nprobably to guarantee the elimination of any correlation between the ciphertext and either the\nplaintext or key. At the end of the 16th round, the 32 bit Li and Ri output quantities are swapped\nto create what is known as the pre-output. This [R16, L16] concatenation is permuted using a\nfunction which is the exact inverse of the initial permutation. The output of this final permutation\nis the 64 bit ciphertext."
+  },
+  {
+    "chunk_id": "doc_5e580482_p23_c78",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 23,
+    "chunk_index": 78,
+    "char_count": 577,
+    "word_count": 102,
+    "text": "So in total the processing of the plaintext proceeds in three phases as can be seen from the left\nhand side of figure 2.2: 1. Initial permutation (IP - defined in table 2.1) rearranging the bits to\nform the “permuted input”. 2. Followed by 16 iterations of the same function (substitution and\npermutation). The output of the last iteration consists of 64 bits which is a function of the\nplaintext and key. The left and right halves are swapped to produce the preoutput. 3. Finally, the\npreoutput is passed through a permutation (IP−1 - defined in table 2.1) which is simply the"
+  },
+  {
+    "chunk_id": "doc_5e580482_p23_c79",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 23,
+    "chunk_index": 79,
+    "char_count": 269,
+    "word_count": 42,
+    "text": "preoutput. 3. Finally, the\npreoutput is passed through a permutation (IP−1 - defined in table 2.1) which is simply the\ninverse of the initial permutation (IP). The output of IP−1 is the 64-bit ciphertext.\n\nInitial Permutation IP\n\nE/P\n\nInverse Initial Permutation\n(IP-1)"
+  },
+  {
+    "chunk_id": "doc_5e580482_p24_c80",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 24,
+    "chunk_index": 80,
+    "char_count": 15,
+    "word_count": 2,
+    "text": "Permutation (P)"
+  },
+  {
+    "chunk_id": "doc_5e580482_p25_c81",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 25,
+    "chunk_index": 81,
+    "char_count": 511,
+    "word_count": 102,
+    "text": "As figure 2.2 shows, the inputs to each round consist of the Li , Ri pair and a 48 bit subkey\nwhich is a shifted and contracted version of the original 56 bit key. The use of the key can be\nseen in the right hand portion of figure 2.2: • Initially the key is passed through a permutation\nfunction (PC1 - defined in table 2.2) • For each of the 16 iterations, a subkey (Ki) is produced by\na combination of a left circular shift and a permutation (PC2 - defined in table 2.2) which is the\nsame for each iteration."
+  },
+  {
+    "chunk_id": "doc_5e580482_p25_c82",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 25,
+    "chunk_index": 82,
+    "char_count": 516,
+    "word_count": 91,
+    "text": "of a left circular shift and a permutation (PC2 - defined in table 2.2) which is the\nsame for each iteration. However, the resulting subkey is different for each iteration because of\nrepeated shifts.\n\n2.2.2 Details of individual rounds Details of an individual round can be seen in figure 2.3. The\nmain operations on the data are encompassed into what is referred to as the cipher function and is\nlabeled F. This function accepts two different length inputs of 32 bits and 48 bits and outputs a\nsingle 32 bit number."
+  },
+  {
+    "chunk_id": "doc_5e580482_p25_c83",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 25,
+    "chunk_index": 83,
+    "char_count": 585,
+    "word_count": 117,
+    "text": "labeled F. This function accepts two different length inputs of 32 bits and 48 bits and outputs a\nsingle 32 bit number. Both the data and key are operated on in parallel, however the operations\nare quite different. The 56 bit key is split into two 28 bit halves Ci and Di (C and D being chosen\nso as not to be confused with L and R). The value of the key used in any round is simply a left\ncyclic shift and a permuted contraction of that used in the previous round. Mathematically, this\ncan be written as Ci = Lcsi(Ci−1), Di = Lcsi(Di−1) (2.1) Ki = P C2(Ci , Di) where Lcsi is the left"
+  },
+  {
+    "chunk_id": "doc_5e580482_p25_c84",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 25,
+    "chunk_index": 84,
+    "char_count": 409,
+    "word_count": 85,
+    "text": "Mathematically, this\ncan be written as Ci = Lcsi(Ci−1), Di = Lcsi(Di−1) (2.1) Ki = P C2(Ci , Di) where Lcsi is the left\ncyclic shift for round i, Ci and Di are the outputs after the shifts, P C2(.) is a function which\npermutes and compresses a 56 bit number into a 48 bit number and Ki is the actual key used in\nround i. The number of shifts is either one or two and is determined by the round number i. For i"
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c85",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 85,
+    "char_count": 571,
+    "word_count": 112,
+    "text": "= {1, 2, 9, 16} the number of shifts is one and for every other round it is two (table 2.2). The\ncommon formulas used to describe the relationships between the input to one round and its\noutput (or the input to the next round) are: Li = Ri−1 (2.3) Ri = Li−1 ⊕ F(Ri−1, Ki) (2.4) where\nL and R have their usual meaning and F(.) is the cipher function. This function F is the main part\nof every round and consists of four separate stages (see figure 2.4): 1. The E-box expansion\npermutation - here the 32-bit input data from Ri−1 is expanded and permuted to give the 48 bits"
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c86",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 86,
+    "char_count": 481,
+    "word_count": 83,
+    "text": "1. The E-box expansion\npermutation - here the 32-bit input data from Ri−1 is expanded and permuted to give the 48 bits\nnecessary for combination with the 48 bit key (defined in table 2.1). The E-box expansion\npermutation delivers a larger output by splitting its input into 8, 4-bit blocks and copying every\nfirst and fourth bit in each block into the output in a defined manner. The security offered by this\noperation comes from one bit affecting two substitutions in the S-boxes."
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c87",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 87,
+    "char_count": 597,
+    "word_count": 106,
+    "text": "a defined manner. The security offered by this\noperation comes from one bit affecting two substitutions in the S-boxes.\nThis causes the dependency of the output bits on the input bits to spread faster, and is known as\nthe avalanche affect. 2. The bit by bit addition modulo 2 (or exclusive OR) of the E-box output\nand 48 bit subkey Ki . 3. The S-box substitution - this is a highly important substitution which\naccepts a 48-bit input and outputs a 32-bit number (defined in table 2.3). The S-boxes are the\nonly non-linear operation in DES and are therefore the most important part of its security."
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c88",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 88,
+    "char_count": 571,
+    "word_count": 109,
+    "text": "2.3). The S-boxes are the\nonly non-linear operation in DES and are therefore the most important part of its security. They\nwere very carefully designed although the conditions they were designed under has been under\nintense scrutiny since DES was released. The reason was because IBM had already designed a\nset of S-boxes which were completely changed by the NSA with no explanation why7 . The\ninput to the S-boxes is 48 bits long arranged into 8, 6 bit blocks (b1, b2, . . . , b6). There are 8 S-\nboxes (S1, S2, . . . , S8) each of which accepts one of the 6 bit blocks."
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c89",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 89,
+    "char_count": 568,
+    "word_count": 127,
+    "text": "blocks (b1, b2, . . . , b6). There are 8 S-\nboxes (S1, S2, . . . , S8) each of which accepts one of the 6 bit blocks. The output of each S-box\nis a four bit number. Each of the S-boxes can be thought of as a 4 × 16 matrix. Each cell of the\nmatrix is identified by a coordinate pair (i, j), where 0 ≤ i ≤ 3 and 0 ≤ j ≤ 15. The value of i is\ntaken as the decimal representation of the first and last bits of the input to each S-box, i.e.\nDec(b1b6) = i and the value of j is take from the decimal representation of the inner four bits that\nremain, i.e. Dec(b2b3b4b5) = j."
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c90",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 90,
+    "char_count": 525,
+    "word_count": 100,
+    "text": "i and the value of j is take from the decimal representation of the inner four bits that\nremain, i.e. Dec(b2b3b4b5) = j. Each cell within the S-box matrices contains a 4-bit number\nwhich is output once that particular cell is selected by the input. 4. The P-box permutation - This\nsimply permutes the output of the S-box without changing the size of the data (defined in table\n2.1). It is simply a permutation and nothing else. It has a one to one mapping of its input to its\noutput giving a 32 bit output from a 32 bit input"
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c91",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 91,
+    "char_count": 513,
+    "word_count": 98,
+    "text": "and nothing else. It has a one to one mapping of its input to its\noutput giving a 32 bit output from a 32 bit input\n\nDES decryption\nThe decryption process with DES is essentially the same as the encryption process and is\nas follows: • Use the ciphertext as the input to the DES algorithm but use the keys Ki in reverse\norder. That is, use K16 on the first iteration, K15 on the second until K1 which is used on the\n16th and last iteration. Avalanche effect A desirable property of any encryption algorithm is that"
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c92",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 92,
+    "char_count": 564,
+    "word_count": 88,
+    "text": "which is used on the\n16th and last iteration. Avalanche effect A desirable property of any encryption algorithm is that\na small change in either plaintext or key should produce significant changes in the ciphertext.\n\nSTRENGTH OF DES:\nIn cryptography, linear cryptanalysis is a general form of cryptanalysis based on\nfinding affine approximations to the action of a cipher. Attacks have been developed for block\nciphers and stream ciphers. Linear cryptanalysis is one of the two most widely used attacks on\nblock ciphers; the other being differential cryptanalysis."
+  },
+  {
+    "chunk_id": "doc_5e580482_p26_c93",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 26,
+    "chunk_index": 93,
+    "char_count": 313,
+    "word_count": 49,
+    "text": "cryptanalysis is one of the two most widely used attacks on\nblock ciphers; the other being differential cryptanalysis.\nThere are two parts to linear cryptanalysis. The first is to construct linear equations relating\nplaintext, ciphertext and key bits that have a high bias; that is, whose probabilities of holding"
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c94",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 94,
+    "char_count": 522,
+    "word_count": 82,
+    "text": "(over the space of all possible values of their variables) are as close as possible to 0 or 1. The\nsecond is to use these linear equations in conjunction with known plaintext-ciphertext pairs to\nderive key bits.\nConstructing linear equations\nFor the purposes of linear cryptanalysis, a linear equation expresses the equality of two\nexpressions which consist of binary variables combined with the exclusive-or (XOR) operation.\nFor example, the following equation, from a hypothetical cipher, states the XOR sum of the first"
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c95",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 95,
+    "char_count": 497,
+    "word_count": 80,
+    "text": "(XOR) operation.\nFor example, the following equation, from a hypothetical cipher, states the XOR sum of the first\nand third plaintext bits (as in a block cipher's block) and the first ciphertext bit is equal to the\nsecond bit of the key:\nIn an ideal cipher, any linear equation relating plaintext, ciphertext and key bits would\nhold with probability 1/2. Since the equations dealt with in linear cryptanalysis will vary in\nprobability, they are more accurately referred to as linearapproximations."
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c96",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 96,
+    "char_count": 576,
+    "word_count": 91,
+    "text": "with in linear cryptanalysis will vary in\nprobability, they are more accurately referred to as linearapproximations.\nDeriving key bits\nHaving obtained a linear approximation of the form: we can then apply a straightforward\nalgorithm (Matsui's Algorithm 2), using known plaintext-ciphertext pairs, to guess at the values\nof the key bits involved in the approximation.\nFor each set of values of the key bits on the right-hand side (referred to as a partial key), count\nhow many times the approximation holds true over all the known plaintext-ciphertext pairs; call\nthis count T."
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c97",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 97,
+    "char_count": 510,
+    "word_count": 86,
+    "text": "count\nhow many times the approximation holds true over all the known plaintext-ciphertext pairs; call\nthis count T. The partial key whose T has the greatest absolute difference from half the number\nof plaintext-ciphertext pairs is designated as the most likely set of values for those key bits. This\nis because it is assumed that the correct partial key will cause the approximation to hold with a\nhigh bias. The magnitude of the bias is significant here, as opposed to the magnitude of the\nprobability itself."
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c98",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 98,
+    "char_count": 482,
+    "word_count": 77,
+    "text": "with a\nhigh bias. The magnitude of the bias is significant here, as opposed to the magnitude of the\nprobability itself.\nThis procedure can be repeated with other linear approximations, obtaining guesses at values of\nkey bits, until the number of unknown key bits is low enough that they can be attacked\nwith brute force.\nDifferential cryptanalysis is a general form of cryptanalysis applicable primarily to block\nciphers, but also to stream ciphers and cryptographic hash functions."
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c99",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 99,
+    "char_count": 491,
+    "word_count": 76,
+    "text": "of cryptanalysis applicable primarily to block\nciphers, but also to stream ciphers and cryptographic hash functions. In the broadest sense, it is\nthe study of how differences in information input can affect the resultant difference at the output.\nIn the case of a block cipher, it refers to a set of techniques for tracing differences through the\nnetwork of transformations, discovering where the cipher exhibits non-random behavior, and\nexploiting such properties to recover the secret key."
+  },
+  {
+    "chunk_id": "doc_5e580482_p27_c100",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 27,
+    "chunk_index": 100,
+    "char_count": 415,
+    "word_count": 65,
+    "text": "discovering where the cipher exhibits non-random behavior, and\nexploiting such properties to recover the secret key.\nThe attack relies primarily on the fact that a given input/output difference pattern only occurs for\ncertain values of inputs. Usually the attack is applied in essence to the non-linear components as\nif they were a solid component (usually they are in fact look-up tables or S-boxes). Observing the"
+  },
+  {
+    "chunk_id": "doc_5e580482_p28_c101",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 28,
+    "chunk_index": 101,
+    "char_count": 580,
+    "word_count": 96,
+    "text": "desired output difference (between two chosen or known plaintext inputs)suggests possible key\nvalues.\nFor example, if a differential of 1 => 1 (implying a difference in the least significant bit (LSB) of\nthe input leads to an output difference in the LSB) occurs with probability of 4/256 (possible\nwith the non-linear function in the AES cipher for instance) then for only 4 values (or 2 pairs) of\ninputs is that differential possible. Suppose we have a non-linear function where the key is\nXOR'ed before evaluation and the values that allow the differential are {2,3} and {4,5}."
+  },
+  {
+    "chunk_id": "doc_5e580482_p28_c102",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 28,
+    "chunk_index": 102,
+    "char_count": 550,
+    "word_count": 101,
+    "text": "function where the key is\nXOR'ed before evaluation and the values that allow the differential are {2,3} and {4,5}. If the\nattacker sends in the values of {6, 7} and observes the correct output difference it means the key\nis either 6 xor K = 2 or 6 xor K = 4, meaning the key is either K = {2,4}.\nIn essence, for an n-bit non-linear function one would ideally seek as close to 2-(n-1) as possible to\nachieve differential uniformity. When this happens, the differential attack requires as much work\nto determine the key as simply brute forcing the key."
+  },
+  {
+    "chunk_id": "doc_5e580482_p28_c103",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 28,
+    "chunk_index": 103,
+    "char_count": 554,
+    "word_count": 93,
+    "text": "When this happens, the differential attack requires as much work\nto determine the key as simply brute forcing the key.\nThe AES non-linear function has a maximum differential probability of 4/256 (most entries\nhowever are either 0 or 2). Meaning that in theory one could determine the key with half as much\nwork as brute force, however, the high branch of AES prevents any high probability trails from\nexisting over multiple rounds. In fact, the AES cipher would be just as immune to differential\nand linear attacks with a much weaker non-linear function."
+  },
+  {
+    "chunk_id": "doc_5e580482_p28_c104",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 28,
+    "chunk_index": 104,
+    "char_count": 562,
+    "word_count": 94,
+    "text": "fact, the AES cipher would be just as immune to differential\nand linear attacks with a much weaker non-linear function. The incredibly high branch (active S-\nbox count) of 25 over 4R means that over 8 rounds no attack involves fewer than 50 non-linear\ntransforms, meaning that the probability of success does not exceed Pr[attack] ≤ Pr[best attack\non S-box]50. For example, with the current S-box AES emits no fixed differential with a\nprobability higher than (4/256)50 or 2−300 which is far lower than the required threshold of\n2−128 for a 128-bit block cipher."
+  },
+  {
+    "chunk_id": "doc_5e580482_p28_c105",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 28,
+    "chunk_index": 105,
+    "char_count": 554,
+    "word_count": 94,
+    "text": "higher than (4/256)50 or 2−300 which is far lower than the required threshold of\n2−128 for a 128-bit block cipher. This would have allowed room for a more efficient S-box, even\nif it is 16-uniform the probability of attack would have still been 2−200.\nThere exist no bijections for even sized inputs/outputs with 2-uniformity. They exist in odd fields\n(such as GF(27)) using either cubing or inversion (there are other exponents that can be used as\nwell). For instance S(x) = x3 in any odd binary field is immune to differential and linear\ncryptanalysis."
+  },
+  {
+    "chunk_id": "doc_5e580482_p28_c106",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 28,
+    "chunk_index": 106,
+    "char_count": 474,
+    "word_count": 84,
+    "text": "can be used as\nwell). For instance S(x) = x3 in any odd binary field is immune to differential and linear\ncryptanalysis. This is in part why the MISTY designs use 7- and 9-bit functions in the 16-bit\nnon-linear function. What these functions gain in immunity to differential and linear attacks they\nlose to algebraic attacks. That is, they are possible to describe and solve via a SAT solver. This is\nin part why AES (for instance) has an affine mapping after the inversion."
+  },
+  {
+    "chunk_id": "doc_5e580482_p29_c107",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 29,
+    "chunk_index": 107,
+    "char_count": 522,
+    "word_count": 99,
+    "text": "Simplified – AES\n\nSimplified AES Example\nLet’s assume the inputs for the encryption are:\n· 16-bit Plaintext, P: 1101 0111 0010 1000\n· 16-bit Key, K: 0100 1010 1111 0101\n1.1 Key Generation\nThe first step is to generate the sub-keys. This is called Key Generation or Key Expansion:\nThe input key, K, is split into 2 words, w0 and w1:\nw0 = 0100 1010\nw1 = 1111 0101\nThe first sub-key, Key0, is in fact just the input key: Key0 = w0w1 = K\nThe other sub-keys are generated as follows:\nw2 = w0 XOR 10000000 XOR SubNib(RotNib(w1))"
+  },
+  {
+    "chunk_id": "doc_5e580482_p29_c108",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 29,
+    "chunk_index": 108,
+    "char_count": 589,
+    "word_count": 109,
+    "text": "the input key: Key0 = w0w1 = K\nThe other sub-keys are generated as follows:\nw2 = w0 XOR 10000000 XOR SubNib(RotNib(w1))\n(Note: RotNib() is “rotate the nibbles”, which is equivalent to swapping the nibbles)\n= 0100 1010 XOR 10000000 XOR SubNib(0101 1111)\n(Note: SubNib() is “apply S-Box substitution on nibbles using encryption S-Box”)\n= 1100 1010 XOR SubNib(0101 1111)\n= 1100 1010 XOR 0001 0111\n= 1101 1101\nw3 = w2 XOR w1\n= 1101 1101 XOR 1111 0101\n= 0010 1000\nw4 = w2 XOR 0011 0000 XOR SubNib(RotNib(w3))\n= 1101 1101 XOR 0011 0000 XOR SubNib(1000 0010)\n= 1110 1101 XOR 0110 1010\n= 1000 0111"
+  },
+  {
+    "chunk_id": "doc_5e580482_p29_c109",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 29,
+    "chunk_index": 109,
+    "char_count": 227,
+    "word_count": 48,
+    "text": "0011 0000 XOR SubNib(RotNib(w3))\n= 1101 1101 XOR 0011 0000 XOR SubNib(1000 0010)\n= 1110 1101 XOR 0110 1010\n= 1000 0111\nw5 = w4 XOR w3\n= 1000 0111 XOR 0010 1000\n= 1010 1111\nNow the sub-keys are:\nKey0 = w0w1\n= 0100 1010 1111 0101"
+  },
+  {
+    "chunk_id": "doc_5e580482_p30_c110",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 30,
+    "chunk_index": 110,
+    "char_count": 594,
+    "word_count": 113,
+    "text": "Key1 = w2w3\n= 1101 1101 0010 1000\nKey2 = w4w5\n= 1000 0111 1010 1111\nEncryption\nNow let’s do the encryption. There is an initial operation (Add Round Key), followed by the\nmain Round, followed by the final Round. (Note, the main difference in the real DES is that the\nmain Round is repeated many times).\nRemember, the output of each operation is used as the input to the next operation, always\noperating on 16-bits. The 16-bits can be viewed as a state matrix of nibbles.\n\n1.2.1 Add Round 0 Key\nPlaintext XOR Key1\n= 1101 0111 0010 1000 XOR\n0100 1010 1111 0101\n= 1001 1101 1101 1101\n1.2.2 Round 1"
+  },
+  {
+    "chunk_id": "doc_5e580482_p30_c111",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 30,
+    "chunk_index": 111,
+    "char_count": 532,
+    "word_count": 100,
+    "text": "Add Round 0 Key\nPlaintext XOR Key1\n= 1101 0111 0010 1000 XOR\n0100 1010 1111 0101\n= 1001 1101 1101 1101\n1.2.2 Round 1\nNibble Substitution (S-boxes). Each nibble in the input is used in the Encryption S-Box to\ngenerate an output nibble.\nInput = 1001 1101 1101 1101\nOutput = 0010 1110 1110 1110\nShift Row. Swap 2nd nibble and 4th nibble (note, in this example, its not so easy to see since 2nd\nand 4th nibbles are the same!)\n= 0010 1110 1110 1110\nMix Columns. Apply the matrix multiplication with the constant matrix, Me, using GF(24)."
+  },
+  {
+    "chunk_id": "doc_5e580482_p30_c112",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 30,
+    "chunk_index": 112,
+    "char_count": 248,
+    "word_count": 45,
+    "text": "same!)\n= 0010 1110 1110 1110\nMix Columns. Apply the matrix multiplication with the constant matrix, Me, using GF(24). For\nGF(24), the addition operation is simply an XOR, and for the multiplication operation you can\nuse a lookup table.\nMe = 1 4\n4 1"
+  },
+  {
+    "chunk_id": "doc_5e580482_p31_c113",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 31,
+    "chunk_index": 113,
+    "char_count": 576,
+    "word_count": 139,
+    "text": "S = 0010 1110 = S00’ S01’\n1110 1110 S10’ S11’\nS’ = Me x S\nS00’ = 0010 XOR (4 x 1110)\n= 0010 XOR (4 x E)\n= 0010 XOR D\n= 0010 XOR 1101\n= 1111\nS10’ = (4 x 0010) XOR 1110\n= 1000 XOR 1110\n= 0110\nS01’ = 1110 XOR (4 x 1110)\n= 1110 XOR (4 x E)\n= 1110 XOR 1101\n= 0011\nS11’ = (4 x 1110) XOR 1110\n= 1101 XOR 1110\n= 0011\nOutput = S00’ S10’ S01’ S11’\n= 1111 0110 0011 0011\nAdd Round 1 Key.\n= 1111 0110 0011 0011 XOR\n1101 1101 0010 1000\n= 0010 1011 0001 1011\n1.2.3 Final Round\nNibble Substitution (S-boxes)\n= 1010 0011 0100 0011\nShift Row (2nd and 4th)\n= 1010 0011 0100 0011\nAdd Round 2 Key"
+  },
+  {
+    "chunk_id": "doc_5e580482_p31_c114",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 31,
+    "chunk_index": 114,
+    "char_count": 597,
+    "word_count": 112,
+    "text": "Round\nNibble Substitution (S-boxes)\n= 1010 0011 0100 0011\nShift Row (2nd and 4th)\n= 1010 0011 0100 0011\nAdd Round 2 Key\n1010 0011 0100 0011 XOR\n1000 0111 1010 1111\n= 0010 0100 1110 1100\nNow we have the final ciphertext.\nCiphertext = 0010 0100 1110 1100\n1.3 Decryption\nNow lets decrypt. Note that we use the same keys generated during the encryption (that is, the\ndecryptor would generate the round sub-keys using the input key K, using the encryption S-Box).\nAdd Round 2 Key\n0010 0100 1110 1100 XOR\n1000 0111 1010 1111\n= 1010 0011 0100 0011\nInverse Shift Row (same as normal)\n= 1010 0011 0100 0011"
+  },
+  {
+    "chunk_id": "doc_5e580482_p31_c115",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 31,
+    "chunk_index": 115,
+    "char_count": 174,
+    "word_count": 33,
+    "text": "0100 1110 1100 XOR\n1000 0111 1010 1111\n= 1010 0011 0100 0011\nInverse Shift Row (same as normal)\n= 1010 0011 0100 0011\nInverse Nibble Sub (use the inverse or decryption S-box)"
+  },
+  {
+    "chunk_id": "doc_5e580482_p32_c116",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 32,
+    "chunk_index": 116,
+    "char_count": 511,
+    "word_count": 152,
+    "text": "= 0010 1011 0001 1011\nAdd Round 1 Key\n= 0010 1011 0001 1011 XOR\n1101 1101 0010 1000\n= 1111 0110 0011 0011\nInverse Mix Columns\nS = S00 S01\nS10 S11\n= 1111 0011\n0110 0011\nS’ = S00’ S01’\nS10’ S11’\n= 9 x S00 XOR 2 x S10 9 x S01 XOR 2 x S11\n2 x S00 XOR 9 x S10 2 x S01 XOR 9 x S11\nS00’ = (9 x 1111) XOR (2 x 0110)\n= 9 x F XOR 2 x 6\n= E XOR C\n= 1110 XOR 1100\n= 0010\nS10’ = 2 x 1111 XOR 9 x 0110\n= 2 x F XOR 9 x 6\n= D XOR 3\n= 1101 XOR 0011\n= 1110\nS01’ = 9 x 0011 XOR 2 x 0011\n= 9 x 3 XOR 2 x 3\n= 8 XOR 6\n= 1000 XOR 0110"
+  },
+  {
+    "chunk_id": "doc_5e580482_p32_c117",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 32,
+    "chunk_index": 117,
+    "char_count": 480,
+    "word_count": 113,
+    "text": "F XOR 9 x 6\n= D XOR 3\n= 1101 XOR 0011\n= 1110\nS01’ = 9 x 0011 XOR 2 x 0011\n= 9 x 3 XOR 2 x 3\n= 8 XOR 6\n= 1000 XOR 0110\n\nS11’ = 2 x 0011 XOR 9 x 0011\n= 1110\nOutput = 0010 1110 1110 1110\nInverse Shift Row\n= 0010 1110 1110 1110\nInverse Nibble Sub\n= 1001 1101 1101 1101\nAdd Round 0 Key\n= 1001 1101 1101 1101 XOR\n0100 1010 1111 0101\n= 1101 0111 0010 1000\nPlaintext = 1101 0111 0010 1000\nOriginal = 1101 0111 0010 1000\nThe decryption worked!\n\nAES Evaluation Criteria:\n➢ initial criteria:"
+  },
+  {
+    "chunk_id": "doc_5e580482_p33_c118",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 33,
+    "chunk_index": 118,
+    "char_count": 568,
+    "word_count": 93,
+    "text": "⚫ security – effort for practical cryptanalysis\n⚫ cost – in terms of computational efficiency\n⚫ algorithm & implementation characteristics\n➢ final criteria\n⚫ general security\n⚫ ease of software & hardware implementation\n⚫ implementation attacks\n⚫ flexibility (in en/decrypt, keying, other factors)\n➢ designed by Rijmen-Daemen in Belgium\n➢ has 128/192/256 bit keys, 128 bit data\n➢ an iterative rather than feistel cipher\n⚫ processes data as block of 4 columns of 4 bytes\n⚫ operates on entire data block in every round\n➢ designed to be:\n⚫ resistant against known attacks"
+  },
+  {
+    "chunk_id": "doc_5e580482_p33_c119",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 33,
+    "chunk_index": 119,
+    "char_count": 181,
+    "word_count": 34,
+    "text": "4 columns of 4 bytes\n⚫ operates on entire data block in every round\n➢ designed to be:\n⚫ resistant against known attacks\n⚫ speed and code compactness on many CPUs\n⚫ design simplicity"
+  },
+  {
+    "chunk_id": "doc_5e580482_p34_c120",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 34,
+    "chunk_index": 120,
+    "char_count": 575,
+    "word_count": 108,
+    "text": "Byte Substitution:\nA simple substitution of each byte uses one table of 16x16 bytes containing a permutation of all\n256 8-bit values each byte of state is replaced by byte indexed by row (left 4-bits) & column\n(right 4-bits)\n⚫ eg. byte {95} is replaced by byte in row 9 column 5\n⚫ which has value {2A}\nS-box constructed using defined transformation of values in GF(28) designed to be resistant to all\nknown attacks.\n\nShift Rows\nA circular byte shift in each each\n⚫ 1st row is unchanged\n⚫ 2nd row does 1 byte circular shift to left\n⚫ 3rd row does 2 byte circular shift to left"
+  },
+  {
+    "chunk_id": "doc_5e580482_p34_c121",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 34,
+    "chunk_index": 121,
+    "char_count": 283,
+    "word_count": 55,
+    "text": "each\n⚫ 1st row is unchanged\n⚫ 2nd row does 1 byte circular shift to left\n⚫ 3rd row does 2 byte circular shift to left\n⚫ 4th row does 3 byte circular shift to left\nDecrypt inverts using shifts to right since state is processed by columns, this step permutes bytes\nbetween the columns."
+  },
+  {
+    "chunk_id": "doc_5e580482_p35_c122",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 35,
+    "chunk_index": 122,
+    "char_count": 496,
+    "word_count": 77,
+    "text": "Mix Columns:\nEach column is processed separately each byte is replaced by a value dependent on all 4 bytes in\nthe column effectively a matrix multiplication in GF(28) using prime poly m(x) =x8+x4+x3+x+1\n\nCan express each col as 4 equations to derive each new byte in col decryption requires use of\ninverse matrix with larger coefficients, hence a little harderhave an alternate characterisation\neach column a 4-term polynomial with coefficients in GF(28) and polynomials multiplied\nmodulo (x4+1)."
+  },
+  {
+    "chunk_id": "doc_5e580482_p35_c123",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 35,
+    "chunk_index": 123,
+    "char_count": 564,
+    "word_count": 88,
+    "text": "characterisation\neach column a 4-term polynomial with coefficients in GF(28) and polynomials multiplied\nmodulo (x4+1).\n\nAdd Round Key:\nXOR state with 128-bits of the round key again processed by column (though effectively a series\nof byte operations) inverse for decryption identical since XOR own inverse, with reversed keys\ndesigned to be as simple as possible a form of Vernam cipher on expanded key, requires other\nstages for complexity / security.\n\nAES Key Expansion\nTakes 128-bit (16-byte) key and expands into array of 44/52/60 32-bit words start by copying"
+  },
+  {
+    "chunk_id": "doc_5e580482_p35_c124",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 35,
+    "chunk_index": 124,
+    "char_count": 203,
+    "word_count": 36,
+    "text": "AES Key Expansion\nTakes 128-bit (16-byte) key and expands into array of 44/52/60 32-bit words start by copying\nkey into first 4 words then loop creating words that depend on values in previous & 4 places"
+  },
+  {
+    "chunk_id": "doc_5e580482_p36_c125",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 36,
+    "chunk_index": 125,
+    "char_count": 474,
+    "word_count": 85,
+    "text": "back in 3 of 4 cases just XOR these together 1st word in 4 has rotate + S-box + XOR round\nconstant on previous, before XOR 4th back.\n\nAES Decryption\nAES decryption is not identical to encryption since steps done in reverse but can define an\nequivalent inverse cipher with steps as for encryption but using inverses of each step with a\ndifferent key schedule works since result is unchanged when swap byte substitution & shift\nrows. swap mix columns & add (tweaked) round key"
+  },
+  {
+    "chunk_id": "doc_5e580482_p37_c126",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 37,
+    "chunk_index": 126,
+    "char_count": 31,
+    "word_count": 4,
+    "text": "MULTIPLE ENCRYPTION\n\nTRIPLE DES"
+  },
+  {
+    "chunk_id": "doc_5e580482_p38_c127",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 38,
+    "chunk_index": 127,
+    "char_count": 502,
+    "word_count": 77,
+    "text": "BLOCK CIPHER MODES OF OPERATION:\n\nELECTRONIC CODE BOOK:\nThe simplest of the encryption modes is the Electronic Codebook (ECB) mode. The\nmessage is divided into blocks, and each block is encrypted separately. The disadvantage of this\nmethod is that identical plaintext blocks are encrypted into identical ciphertext blocks; thus, it\ndoes not hide data patterns well. In some senses, it doesn't provide serious message\nconfidentiality, and it is not recommended for use in cryptographic protocols at all."
+  },
+  {
+    "chunk_id": "doc_5e580482_p38_c128",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 38,
+    "chunk_index": 128,
+    "char_count": 280,
+    "word_count": 43,
+    "text": "it doesn't provide serious message\nconfidentiality, and it is not recommended for use in cryptographic protocols at all. ECB mode\ncan also make protocols without integrity protection even more susceptible to replay attacks,\nsince each block gets decrypted in exactly the same way."
+  },
+  {
+    "chunk_id": "doc_5e580482_p39_c129",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 39,
+    "chunk_index": 129,
+    "char_count": 553,
+    "word_count": 89,
+    "text": "CIPHER BLOCK CHAINING MODE (CBC):\nEhrsam, Meyer, Smith and Tuchman invented the Cipher Block Chaining (CBC) mode of\noperation in 1976.[10] In CBC mode, each block of plaintext isXORed with the previous\nciphertext block before being encrypted. This way, each ciphertext block depends on all plaintext\nblocks processed up to that point. To make each message unique, an initialization vector must be\nused in the first block. If the first block has index 1, the mathematical formula for CBC\nencryption is while the mathematical formula for CBC decryption is"
+  },
+  {
+    "chunk_id": "doc_5e580482_p39_c130",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 39,
+    "chunk_index": 130,
+    "char_count": 512,
+    "word_count": 87,
+    "text": "block has index 1, the mathematical formula for CBC\nencryption is while the mathematical formula for CBC decryption is\nCBC has been the most commonly used mode of operation. Its main drawbacks are that\nencryption is sequential (i.e., it cannot be parallelized), and that the message must be padded to a\nmultiple of the cipher block size. One way to handle this last issue is through the method known\nas ciphertext stealing. Note that a one-bit change in a plaintext or IV affects all following\nciphertext blocks."
+  },
+  {
+    "chunk_id": "doc_5e580482_p39_c131",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 39,
+    "chunk_index": 131,
+    "char_count": 555,
+    "word_count": 95,
+    "text": "known\nas ciphertext stealing. Note that a one-bit change in a plaintext or IV affects all following\nciphertext blocks.\nDecrypting with the incorrect IV causes the first block of plaintext to be corrupt but subsequent\nplaintext blocks will be correct. This is because each block is XORed with the ciphertext of the\nprevious block, not the plaintext, so one does not need to decrypt the previous block before using\nit as the IV for the decryption of the current one. This means that a plaintext block can be\nrecovered from two adjacent blocks of ciphertext."
+  },
+  {
+    "chunk_id": "doc_5e580482_p39_c132",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 39,
+    "chunk_index": 132,
+    "char_count": 386,
+    "word_count": 62,
+    "text": "of the current one. This means that a plaintext block can be\nrecovered from two adjacent blocks of ciphertext. As a consequence, decryption can be\nparallelized. Note that a one-bit change to the ciphertext causes complete corruption of the\ncorresponding block of plaintext, and inverts the corresponding bit in the following block of\nplaintext, but the rest of the blocks remain intact."
+  },
+  {
+    "chunk_id": "doc_5e580482_p40_c133",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 40,
+    "chunk_index": 133,
+    "char_count": 552,
+    "word_count": 85,
+    "text": "CIPHER FEEDBACK MODE (CFB):\nThe Cipher Feedback (CFB) mode, a close relative of CBC, makes a block cipher into a\nself-synchronizing stream cipher. Operation is very similar; in particular, CFB decryption is\nalmost identical to CBC encryption performed in reverse: By definition of self-synchronising\ncipher, if part of the ciphertext is lost (e.g. due to transmission errors), then receiver will lose\nonly some part of the original message (garbled content), and should be able to continue correct\ndecryption after processing some amount of input data."
+  },
+  {
+    "chunk_id": "doc_5e580482_p40_c134",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 40,
+    "chunk_index": 134,
+    "char_count": 516,
+    "word_count": 91,
+    "text": "message (garbled content), and should be able to continue correct\ndecryption after processing some amount of input data. This simplest way of using CFB\ndescribed above is not any more self-synchronizing than other cipher modes like CBC. Only if a\nwhole blocksize of ciphertext is lost both CBC and CFB will synchronize, but losing only a\nsingle byte or bit will permanently throw off decryption. To be able to synchronize after the loss\nof only a single byte or bit, a single byte or bit must be encrypted at a time."
+  },
+  {
+    "chunk_id": "doc_5e580482_p40_c135",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 40,
+    "chunk_index": 135,
+    "char_count": 517,
+    "word_count": 97,
+    "text": "To be able to synchronize after the loss\nof only a single byte or bit, a single byte or bit must be encrypted at a time. CFB can be used this\nway when combined with a shift registeras the input for the block cipher. CFB shares two\nadvantages over CBC mode with the stream cipher modes OFB and CTR: the block cipher is\nonly ever used in the encrypting direction, and the message does not need to be padded to a\nmultiple of the cipher block size (thoughciphertext stealing can also be used to make padding\nunnecessary)."
+  },
+  {
+    "chunk_id": "doc_5e580482_p41_c136",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 41,
+    "chunk_index": 136,
+    "char_count": 578,
+    "word_count": 91,
+    "text": "OUTPUT FEEDBACK MODE (OFB):\nThe Output Feedback (OFB) mode makes a block cipher into a synchronousstream cipher. It\ngenerates keystream blocks, which are then XORed with the plaintext blocks to get the\nciphertext. Just as with other stream ciphers, flipping a bit in the ciphertext produces a flipped bit\nin the plaintext at the same location. This property allows many error correcting codes to\nfunction normally even when applied before encryption. Because of the symmetry of the XOR\noperation, encryption and decryption are exactly the same: Each output feedback block cipher"
+  },
+  {
+    "chunk_id": "doc_5e580482_p41_c137",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 41,
+    "chunk_index": 137,
+    "char_count": 432,
+    "word_count": 70,
+    "text": "of the symmetry of the XOR\noperation, encryption and decryption are exactly the same: Each output feedback block cipher\noperation depends on all previous ones, and so cannot be performed in parallel. However, because\nthe plaintext or ciphertext is only used for the final XOR, the block cipher operations may be\nperformed in advance, allowing the final step to be performed in parallel once the plaintext or\nciphertext is available."
+  },
+  {
+    "chunk_id": "doc_5e580482_p42_c138",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 42,
+    "chunk_index": 138,
+    "char_count": 583,
+    "word_count": 100,
+    "text": "It is possible to obtain an OFB mode keystream by using CBC mode with a constant\nstring of zeroes as input. This can be useful, because it allows the usage of fast hardware\nimplementations of CBC mode for OFB mode encryption\nCOUNTER MODE (CTR):\nLike OFB, Counter mode turns a block cipher into a stream cipher. It generates the\nnext keystream block by encrypting successive values of a \"counter\". The counter can be any\nfunction which produces a sequence which is guaranteed not to repeat for a long time, although\nan actual increment-by-one counter is the simplest and most popular."
+  },
+  {
+    "chunk_id": "doc_5e580482_p42_c139",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 42,
+    "chunk_index": 139,
+    "char_count": 519,
+    "word_count": 79,
+    "text": "guaranteed not to repeat for a long time, although\nan actual increment-by-one counter is the simplest and most popular. The usage of a simple\ndeterministic input function used to be controversial; critics argued that \"deliberately exposing a\ncryptosystem to a known systematic input represents an unnecessary risk.\"[18]However, today\nCTR mode is widely accepted and any problems are considered a weakness of the underlying\nblock cipher, which is expected to be secure regardless of systemic bias in its input.[19] Along"
+  },
+  {
+    "chunk_id": "doc_5e580482_p42_c140",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 42,
+    "chunk_index": 140,
+    "char_count": 296,
+    "word_count": 49,
+    "text": "of the underlying\nblock cipher, which is expected to be secure regardless of systemic bias in its input.[19] Along\nwith CBC, CTR mode is one of two block cipher modes recommended by Niels Ferguson and\nBruce Schneier.[20]\nCTR mode was introduced by Whitfield Diffie and Martin Hellman in 1979.[21]"
+  },
+  {
+    "chunk_id": "doc_5e580482_p43_c141",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 43,
+    "chunk_index": 141,
+    "char_count": 498,
+    "word_count": 78,
+    "text": "CTR mode has similar characteristics to OFB, but also allows a random access property during\ndecryption. CTR mode is well suited to operate on a multi-processor machine where blocks can\nbe encrypted in parallel. Furthermore, it does not suffer from the short-cycle problem that can\naffect OFB.[22]\nIf the IV/nonce is random, then they can be combined together with the counter using any\nlossless operation (concatenation, addition, or XOR) to produce the actual unique counter block\nfor encryption."
+  },
+  {
+    "chunk_id": "doc_5e580482_p43_c142",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 43,
+    "chunk_index": 142,
+    "char_count": 562,
+    "word_count": 95,
+    "text": "any\nlossless operation (concatenation, addition, or XOR) to produce the actual unique counter block\nfor encryption. In case of a non-random nonce (such as a packet counter), the nonce and counter\nshould be concatenated (e.g., storing the nonce in the upper 64 bits and the counter in the lower\n64 bits of a 128-bit counter block). Simply adding or XORing the nonce and counter into a single\nvalue would break the security under a chosen-plaintext attack in many cases, since the attacker\nmay be able to manipulate the entire IV-counter pair to cause a collision."
+  },
+  {
+    "chunk_id": "doc_5e580482_p43_c143",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 43,
+    "chunk_index": 143,
+    "char_count": 558,
+    "word_count": 92,
+    "text": "attack in many cases, since the attacker\nmay be able to manipulate the entire IV-counter pair to cause a collision. Once an attacker\ncontrols the IV-counter pair and plaintext, XOR of the ciphertext with the known plaintext would\nyield a value that, when XORed with the ciphertext of the other block sharing the same IV-\ncounter pair, would decrypt that block.\nNote that the nonce in this diagram is equivalent to the initialization vector (IV) in the other\ndiagrams. However, if the offset/location information is corrupt, it will be impossible to partially"
+  },
+  {
+    "chunk_id": "doc_5e580482_p43_c144",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 43,
+    "chunk_index": 144,
+    "char_count": 174,
+    "word_count": 28,
+    "text": "(IV) in the other\ndiagrams. However, if the offset/location information is corrupt, it will be impossible to partially\nrecover such data due to the dependence on byte offset."
+  },
+  {
+    "chunk_id": "doc_5e580482_p44_c145",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 44,
+    "chunk_index": 145,
+    "char_count": 564,
+    "word_count": 84,
+    "text": "RANDOM NUMBER GENERATION:\nThe Use of Random Numbers\nA number of network security algorithms and protocols based on cryptography make use of\nrandom binary numbers. For example, Key distribution and reciprocal authentication schemes In\nsuch schemes, two communicating parties cooperate by exchanging messages to distribute keys\nand/or authenticate each other. In many cases, nonces are used for handshaking to prevent replay\nattacks. The use of random numbers for the nonces frustrates an opponent’s efforts to determine\nor guess the nonce.\n• Session key generation."
+  },
+  {
+    "chunk_id": "doc_5e580482_p44_c146",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 44,
+    "chunk_index": 146,
+    "char_count": 551,
+    "word_count": 88,
+    "text": "numbers for the nonces frustrates an opponent’s efforts to determine\nor guess the nonce.\n• Session key generation.\n.• Generation of keys for the RSA public-key encryption algorithm.\n\nRANDOMNESS Traditionally, the concern in the generation of a sequence of allegedly random\nnumbers has been that the sequence of numbers be random in some well defined statistical sense.\nThe following two criteria are used to validate that a sequence of numbers is random:\n• Uniform distribution: The distribution of bits in the sequence should be uniform; that is, the"
+  },
+  {
+    "chunk_id": "doc_5e580482_p44_c147",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 44,
+    "chunk_index": 147,
+    "char_count": 536,
+    "word_count": 81,
+    "text": "of numbers is random:\n• Uniform distribution: The distribution of bits in the sequence should be uniform; that is, the\nfrequency of occurrence of ones and zeros should be approximately equal.\n• Independence: No one subsequence in the sequence can be inferred from the others.\n\nUNPREDICTABILITY In applications such as reciprocal authentication, session key\ngeneration, and stream ciphers, the requirement is not just that the sequence of numbers be\nstatistically random but that the successive members of the sequence are unpredictable."
+  },
+  {
+    "chunk_id": "doc_5e580482_p44_c148",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 44,
+    "chunk_index": 148,
+    "char_count": 559,
+    "word_count": 86,
+    "text": "that the sequence of numbers be\nstatistically random but that the successive members of the sequence are unpredictable. With\n“true” random sequences, each number is statistically independent of other numbers in the\nsequence and therefore unpredictable.\n\nTRNGs, PRNGs, and PRFs\nTRNG takes as input a source that is effectively random; the source is often referred to as an\nentropy source. In essence, the entropy source is drawn from the physical environment of the\ncomputer and could include things such as keystroke timing patterns, disk electrical activity,"
+  },
+  {
+    "chunk_id": "doc_5e580482_p44_c149",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 44,
+    "chunk_index": 149,
+    "char_count": 500,
+    "word_count": 80,
+    "text": "environment of the\ncomputer and could include things such as keystroke timing patterns, disk electrical activity,\nmouse movements, and instantaneous values of the system clock. The source, or combination of\nsources, serve as input to an algorithm that produces random binary output. The TRNG may\nsimply involve conversion of an analog source to a binary output. In contrast, a PRNG takes as\ninput a fixed value, called the seed, and produces a sequence of output bits using a deterministic\nalgorithm."
+  },
+  {
+    "chunk_id": "doc_5e580482_p44_c150",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 44,
+    "chunk_index": 150,
+    "char_count": 548,
+    "word_count": 95,
+    "text": "takes as\ninput a fixed value, called the seed, and produces a sequence of output bits using a deterministic\nalgorithm. Typically, as shown, there is some feedback path by which some of the results of the\nalgorithm are fed back as input as additional output bits are produced.\nPseudorandom function (PRF): A PRF is used to produced a pseudorandom string of bits of\nsome fixed length. Examples are symmetric encryption keys and nonces. Typically, the PRF\ntakes as input a seed plus some context specific values, such as a user ID or an application ID"
+  },
+  {
+    "chunk_id": "doc_5e580482_p45_c151",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 45,
+    "chunk_index": 151,
+    "char_count": 18,
+    "word_count": 2,
+    "text": "SEED REQUIREMENTS:"
+  },
+  {
+    "chunk_id": "doc_5e580482_p46_c152",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 46,
+    "chunk_index": 152,
+    "char_count": 40,
+    "word_count": 5,
+    "text": "PSUEDO RANDOM NUMBER GENERATORS (PRNGS):"
+  },
+  {
+    "chunk_id": "doc_5e580482_p50_c153",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 50,
+    "chunk_index": 153,
+    "char_count": 14,
+    "word_count": 2,
+    "text": "STREAM CIPHERS"
+  },
+  {
+    "chunk_id": "doc_5e580482_p51_c154",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 51,
+    "chunk_index": 154,
+    "char_count": 4,
+    "word_count": 1,
+    "text": "RC4:"
+  },
+  {
+    "chunk_id": "doc_5e580482_p52_c155",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 52,
+    "chunk_index": 155,
+    "char_count": 558,
+    "word_count": 121,
+    "text": "1 Simplified RC4 Example\nLets consider the stream cipher RC4, but instead of the full 256 bytes, we will use 8 x 3-bits.\nThat is, the state vector S is 8 x 3-bits. We will operate on 3-bits of plaintext at a time since S can\ntake the values 0 to 7, which can be represented as 3 bits.\nAssume we use a 4 x 3-bit key of K = [1 2 3 6]. And a plaintext P = [1 2 2 2]\nThe first step is to generate the stream. .Initialise the state vector S and temporary vector T. S is\ninitialised so the S[i] = i, and T is initialised so it is the key K (repeated as necessary)."
+  },
+  {
+    "chunk_id": "doc_5e580482_p52_c156",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 52,
+    "chunk_index": 156,
+    "char_count": 523,
+    "word_count": 151,
+    "text": "temporary vector T. S is\ninitialised so the S[i] = i, and T is initialised so it is the key K (repeated as necessary).\nS = [0 1 2 3 4 5 6 7]\nT = [1 2 3 6 1 2 3 6]\nNow perform the initial permutation on S.\nj = 0;\nfor i = 0 to 7 do\nj = (j + S[i] + T[i]) mod 8\nSwap(S[i],S[j]);\nend\nFor i = 0: j = (0 + 0 + 1) mod 8 = 1\nSwap(S[0],S[1]);\nS = [1 0 2 3 4 5 6 7]\nFor i = 1: j = 3\nSwap(S[1],S[3])\nS = [1 3 2 0 4 5 6 7];\nFor i = 2: j = 0\nSwap(S[2],S[0]);\nS = [2 3 1 0 4 5 6 7];\nFor i = 3:j = 6; Swap(S[3],S[6]) S = [2 3 1 6 4 5 0 7];"
+  },
+  {
+    "chunk_id": "doc_5e580482_p53_c157",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 53,
+    "chunk_index": 157,
+    "char_count": 584,
+    "word_count": 161,
+    "text": "For i = 4:\nj = 3\nSwap(S[4],S[3])\nS = [2 3 1 4 6 5 0 7];\nFor i = 5:\nj = 2\nSwap(S[5],S[2]);\nS = [2 3 5 4 6 1 0 7];\nFor i = 6:\nj = 5;\nSwap(S[6],S[4])\nS = [2 3 5 4 0 1 6 7];\nFor i = 7:\nj = 2;\nSwap(S[7],S[2])\nS = [2 3 7 4 0 1 6 5];\nHence, our initial permutation of S = [2 3 7 4 0 1 6 5];\nNow we generate 3-bits at a time, k, that we XOR with each 3-bits of plaintext to produce the\nciphertext. The 3-bits k is generated by:\ni, j = 0;\nwhile (true) {\ni = (i + 1) mod 8;\nj = (j + S[i]) mod 8;\nSwap (S[i], S[j]);\nt = (S[i] + S[j]) mod 8;\nk = S[t]; }\nThe first iteration:\nS = [2 3 7 4 0 1 6 5]"
+  },
+  {
+    "chunk_id": "doc_5e580482_p53_c158",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 53,
+    "chunk_index": 158,
+    "char_count": 488,
+    "word_count": 149,
+    "text": "= (j + S[i]) mod 8;\nSwap (S[i], S[j]);\nt = (S[i] + S[j]) mod 8;\nk = S[t]; }\nThe first iteration:\nS = [2 3 7 4 0 1 6 5]\ni = (0 + 1) mod 8 = 1\nj = (0 + S[1]) mod 8 = 3\nSwap(S[1],S[3])\nS = [2 4 7 3 0 1 6 5]\nt = (S[1] + S[3]) mod 8 = 7\nk = S[7] = 5\nRemember, P = [1 2 2 2]\nSo our first 3-bits of ciphertext is obtained by: k XOR P\n5 XOR 1 = 101 XOR 001 = 100 = 4\nThe second iteration:\nS = [2 4 7 3 0 1 6 5]\ni = (1 + 1 ) mod 8 = 2\nj = (2 + S[2]) mod 8 = 1\nSwap(S[2],S[1])\nS = [2 7 4 3 0 1 6 5]"
+  },
+  {
+    "chunk_id": "doc_5e580482_p54_c159",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 54,
+    "chunk_index": 159,
+    "char_count": 572,
+    "word_count": 176,
+    "text": "t = (S[2] + S[1]) mod 8 = 3\nk = S[3] = 3\nSecond 3-bits of ciphertext are:\n3 XOR 2 = 011 XOR 010 = 001 = 1\nThe third iteration:\nS = [2 7 4 3 0 1 6 5]\ni = (2 + 1 ) mod 8 = 3\nj = (1 + S[3]) mod 8 = 4\nSwap(S[3],S[4])\nS = [2 7 4 0 3 1 6 5]\nt = (S[3] + S[4]) mod 8 = 3\nk = S[3] = 0\nThird 3-bits of ciphertext are:\n0 XOR 2 = 000 XOR 010 = 010 = 2\nThe final iteration:\nS = [2 7 4 0 3 1 6 5]\ni = (1 + 3 ) mod 8 = 4\nj = (4 + S[4]) mod 8 = 7\nSwap(S[4],S[7])\nS = [2 7 4 0 5 1 6 3]\nt = (S[4] + S[7]) mod 8 = 0\nk = S[0] = 2\nLast 3-bits of ciphertext are:\n2 XOR 2 = 010 XOR 010 = 000 = 0"
+  },
+  {
+    "chunk_id": "doc_5e580482_p54_c160",
+    "doc_id": "doc_5e580482",
+    "filename": "IAS NOTES CO1.pdf",
+    "page": 54,
+    "chunk_index": 160,
+    "char_count": 323,
+    "word_count": 84,
+    "text": "7 4 0 5 1 6 3]\nt = (S[4] + S[7]) mod 8 = 0\nk = S[0] = 2\nLast 3-bits of ciphertext are:\n2 XOR 2 = 010 XOR 010 = 000 = 0\nSo to encrypt the plaintext stream P = [1 2 2 2] with key K = [1 2 3 6] using our simplified RC4\nstream cipher we get C = [4 1 2 0].\n(or in binary: P = 001010010010, K = 001010011110 and C = 100001010000)"
+  }
+]

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Document Assistant — Reliable, Auditable Document Q&amp;A</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Highlight flash when clicking a citation pill */
+    @keyframes chunkPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.55);
+        background-color: #eef2ff;
+        border-color: #6366f1;
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(79, 70, 229, 0);
+        background-color: #eef2ff;
+        border-color: #6366f1;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+      }
+    }
+    .chunk-highlight-flash {
+      animation: chunkPulse 1.8s ease-out;
+    }
+
+    /* Active pipeline step shimmer */
+    @keyframes stepPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .step-active {
+      animation: stepPulse 1s ease-in-out infinite;
+    }
+
+    /* Smooth tooltip reveal */
+    .tooltip-wrap .tooltip-box {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .tooltip-wrap:hover .tooltip-box,
+    .tooltip-wrap:focus-within .tooltip-box {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden antialiased">
+  <!-- =================================================================== -->
+  <!-- TOP HEADER BAR                                                      -->
+  <!-- =================================================================== -->
+  <header class="bg-white border-b border-slate-200 px-4 lg:px-6 h-16 flex items-center justify-between gap-3 shrink-0 z-30">
+    <!-- Left: Logo + Title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button
+        id="mobile-sidebar-btn"
+        type="button"
+        aria-label="Toggle document workspace"
+        class="lg:hidden p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">
+          AI Document Assistant
+        </h1>
+        <p class="text-xs text-slate-500 hidden sm:block truncate">
+          Reliable, Auditable Document Q&amp;A
+        </p>
+      </div>
+    </div>
+
+    <!-- Center: Segmented Tab Bar -->
+    <nav
+      aria-label="Workspace views"
+      class="bg-slate-100 p-1 rounded-xl flex items-center gap-1 border border-slate-200/80"
+    >
+      <button
+        type="button"
+        data-tab="ask"
+        class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm"
+      >
+        <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span>Ask Questions</span>
+      </button>
+      <button
+        type="button"
+        data-tab="chunks"
+        class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900"
+      >
+        <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Chunk Explorer</span>
+      </button>
+      <button
+        type="button"
+        data-tab="audit"
+        class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900"
+      >
+        <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span>Audit Trail</span>
+      </button>
+    </nav>
+
+    <!-- Right: Mode Badge + Workspace Counters -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="relative tooltip-wrap">
+        <span
+          id="mode-badge"
+          tabindex="0"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border cursor-help bg-amber-50 text-amber-800 border-amber-200"
+        >
+          <span id="mode-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="mode-label">Demo Mode: Local TF-IDF</span>
+        </span>
+        <div
+          id="mode-tooltip"
+          class="tooltip-box absolute right-0 top-full mt-2 w-72 p-3 rounded-xl bg-slate-900 text-slate-100 text-xs leading-relaxed shadow-xl z-50"
+        >
+          Checking active retrieval &amp; generation engine...
+        </div>
+      </div>
+
+      <div
+        id="header-counters"
+        class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600"
+      >
+        <span>0 Docs</span>
+        <span class="text-slate-400">&bull;</span>
+        <span>0 Chunks</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- MAIN SPLIT-SCREEN BODY                                              -->
+  <!-- =================================================================== -->
+  <div class="flex-1 flex min-h-0 relative overflow-hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 hidden lg:hidden"
+    ></div>
+
+    <!-- ================================================================= -->
+    <!-- LEFT SIDEBAR: DOCUMENT WORKSPACE                                  -->
+    <!-- ================================================================= -->
+    <aside
+      id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-40 w-80 xl:w-[340px] bg-white border-r border-slate-200 flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out pt-16 lg:pt-0"
+    >
+      <!-- Upload Zone & Quick Demo -->
+      <div class="p-4 border-b border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Document Workspace
+          </h2>
+          <button
+            id="mobile-sidebar-close"
+            type="button"
+            aria-label="Close sidebar"
+            class="lg:hidden p-1 rounded-md text-slate-400 hover:text-slate-700"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div
+          id="drop-zone"
+          role="button"
+          tabindex="0"
+          class="group border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 rounded-xl p-4 text-center cursor-pointer transition"
+        >
+          <input
+            id="file-input"
+            type="file"
+            multiple
+            accept=".pdf,.docx,.txt"
+            class="hidden"
+          />
+          <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p class="text-xs font-semibold text-slate-700">
+            Drop files here or <span class="text-indigo-600">browse</span>
+          </p>
+          <p class="text-[11px] text-slate-500 mt-1">
+            Supports PDF, DOCX, TXT &bull; Max <span id="max-file-size-label">15</span> MB each
+          </p>
+        </div>
+
+        <!-- Quick Demo Action -->
+        <button
+          id="load-samples-btn"
+          type="button"
+          class="w-full py-2 px-3 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/80 text-indigo-700 text-xs font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          <span id="load-samples-label">Load Sample Documents</span>
+        </button>
+
+        <!-- Live 4-Step Pipeline Tracker -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-semibold">
+            <span data-step="1" class="pipeline-step flex-1 text-center py-1 px-1 rounded-md bg-white border border-slate-200 text-slate-500">
+              1. Extract
+            </span>
+            <span class="text-slate-300">&rarr;</span>
+            <span data-step="2" class="pipeline-step flex-1 text-center py-1 px-1 rounded-md bg-white border border-slate-200 text-slate-500">
+              2. Chunk
+            </span>
+            <span class="text-slate-300">&rarr;</span>
+            <span data-step="3" class="pipeline-step flex-1 text-center py-1 px-1 rounded-md bg-white border border-slate-200 text-slate-500">
+              3. Embed
+            </span>
+            <span class="text-slate-300">&rarr;</span>
+            <span data-step="4" class="pipeline-step flex-1 text-center py-1 px-1 rounded-md bg-white border border-slate-200 text-slate-500">
+              4. Ready
+            </span>
+          </div>
+          <p id="pipeline-status-text" class="text-[11px] text-slate-500 mt-2 text-center truncate">
+            Upload files or load samples to run pipeline
+          </p>
+        </div>
+      </div>
+
+      <!-- Search Scope Header -->
+      <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-700">Search Scope</span>
+          <span id="scope-count-badge" class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-600">
+            0/0
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button
+            id="select-all-docs-btn"
+            type="button"
+            class="text-indigo-600 hover:text-indigo-800 font-medium"
+          >
+            Select All
+          </button>
+          <span class="text-slate-300">|</span>
+          <button
+            id="clear-docs-selection-btn"
+            type="button"
+            class="text-slate-500 hover:text-slate-800 font-medium"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Indexed Document List -->
+      <div id="document-list" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </aside>
+
+    <!-- ================================================================= -->
+    <!-- MAIN WORKSPACE PANEL                                              -->
+    <!-- ================================================================= -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-0 bg-slate-50">
+      <!-- --------------------------------------------------------------- -->
+      <!-- TAB 1: ASK QUESTIONS (Q&A CHAT)                                 -->
+      <!-- --------------------------------------------------------------- -->
+      <section id="tab-ask" class="tab-panel flex-1 flex flex-col min-h-0">
+        <!-- Q&A Workspace Header (visible when at least one document is loaded) -->
+        <div
+          id="qa-workspace-header"
+          class="hidden bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-2.5 shrink-0"
+        >
+          <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 text-xs">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 font-semibold shrink-0">
+                Active Doc
+              </span>
+              <span
+                id="qa-active-doc-name"
+                class="font-semibold text-slate-800 truncate max-w-[220px] sm:max-w-sm"
+              ></span>
+              <span
+                id="qa-active-doc-pages"
+                class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium shrink-0"
+              ></span>
+            </div>
+            <button
+              id="summarize-active-doc-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 shrink-0"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+              <span>Summarize Active Document</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Chat Area -->
+        <div id="chat-feed" class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div id="chat-container" class="max-w-4xl mx-auto space-y-6">
+            <!-- Empty state OR chat messages rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Composer -->
+        <div class="bg-white border-t border-slate-200 px-4 sm:px-6 lg:px-8 py-3 shrink-0">
+          <div class="max-w-4xl mx-auto space-y-2">
+            <!-- Retrieval Controls Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <div class="flex items-center gap-3">
+                <label for="top-k-select" class="flex items-center gap-1.5 font-medium">
+                  <span>Top-K Passages:</span>
+                  <select
+                    id="top-k-select"
+                    class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="2">2</option>
+                    <option value="4" selected>4</option>
+                    <option value="6">6</option>
+                    <option value="8">8</option>
+                  </select>
+                </label>
+
+                <span
+                  id="composer-scope-pill"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-medium"
+                >
+                  Scope: No documents loaded
+                </span>
+              </div>
+
+              <button
+                id="clear-chat-btn"
+                type="button"
+                class="text-slate-500 hover:text-slate-800 font-medium flex items-center gap-1 px-2 py-1 rounded-md hover:bg-slate-100 transition"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>Clear Chat</span>
+              </button>
+            </div>
+
+            <!-- Question Form -->
+            <form id="query-form" class="flex items-end gap-2">
+              <div class="flex-1 relative">
+                <textarea
+                  id="question-input"
+                  rows="1"
+                  maxlength="1000"
+                  placeholder="Ask a factual question across your uploaded documents... (Enter to send, Shift+Enter for newline)"
+                  class="w-full resize-none rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 max-h-36 leading-relaxed transition"
+                ></textarea>
+              </div>
+              <button
+                id="send-question-btn"
+                type="submit"
+                class="h-[46px] px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <span id="send-btn-text">Ask</span>
+                <svg id="send-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------------- -->
+      <!-- TAB 2: CHUNK EXPLORER (PIPELINE TRANSPARENCY)                   -->
+      <!-- --------------------------------------------------------------- -->
+      <section id="tab-chunks" class="tab-panel hidden flex-1 flex flex-col min-h-0 overflow-hidden">
+        <!-- Filter Bar -->
+        <div class="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-4 shrink-0">
+          <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+              <select
+                id="chunk-doc-select"
+                class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:min-w-[240px]"
+              >
+                <option value="">Select a document to inspect...</option>
+              </select>
+
+              <div class="relative flex-1 max-w-md">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  id="chunk-search-input"
+                  type="text"
+                  placeholder="Filter chunks by keyword or chunk ID..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+            </div>
+
+            <!-- Summary Stats -->
+            <div id="chunk-stats-bar" class="flex items-center gap-2 text-xs font-medium text-slate-600 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200">0 Chunks</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200">0 Avg Chars</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200">0 Pages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chunk Cards Grid -->
+        <div class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div id="chunk-list-container" class="max-w-5xl mx-auto space-y-4">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------------- -->
+      <!-- TAB 3: AUDIT TRAIL (COMPLIANCE & HISTORY)                       -->
+      <!-- --------------------------------------------------------------- -->
+      <section id="tab-audit" class="tab-panel hidden flex-1 flex flex-col min-h-0 overflow-y-auto">
+        <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <!-- Top KPI Summary Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Total Indexed Documents</p>
+              <p id="kpi-docs" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Total Queries Logged</p>
+              <p id="kpi-queries" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Grounded Answer Rate</p>
+              <p id="kpi-grounded-rate" class="text-2xl font-bold text-emerald-600 mt-1">0%</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Avg Query Latency</p>
+              <p id="kpi-latency" class="text-2xl font-bold text-indigo-600 mt-1">0 ms</p>
+            </div>
+          </div>
+
+          <!-- Filter & Export Toolbar -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Audit event filter">
+              <button type="button" data-audit-filter="ALL" class="audit-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">
+                All
+              </button>
+              <button type="button" data-audit-filter="QUERY" class="audit-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                Queries
+              </button>
+              <button type="button" data-audit-filter="SUMMARY" class="audit-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                Summaries
+              </button>
+              <button type="button" data-audit-filter="UPLOAD,SAMPLE_LOAD" class="audit-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                Uploads
+              </button>
+              <button type="button" data-audit-filter="DELETE" class="audit-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                Deletions
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="audit-refresh-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Refresh</span>
+              </button>
+              <a
+                href="/api/audit-logs/export?format=json"
+                download="audit_log.json"
+                class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export JSON</span>
+              </a>
+              <a
+                href="/api/audit-logs/export?format=csv"
+                download="audit_log.csv"
+                class="px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export CSV</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Chronological Audit Table -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4">Timestamp</th>
+                    <th class="py-3 px-4">Event</th>
+                    <th class="py-3 px-4">Summary</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body" class="divide-y divide-slate-100 text-xs">
+                  <!-- Populated dynamically by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- DOCUMENT SUMMARY MODAL                                              -->
+  <!-- =================================================================== -->
+  <div
+    id="summary-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="summary-modal-filename"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3 bg-white shrink-0">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 border border-purple-200/80 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="summary-modal-filename" class="text-sm sm:text-base font-bold text-slate-900 truncate">
+              Document Summary
+            </h3>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span
+                id="summary-modal-pages"
+                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200"
+              >
+                0 Pages
+              </span>
+              <span
+                id="summary-modal-mode"
+                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200"
+              >
+                Demo Mode
+              </span>
+            </div>
+          </div>
+        </div>
+        <button
+          id="summary-modal-close-btn"
+          type="button"
+          aria-label="Close summary modal"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Summary Style Switcher -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span class="text-xs font-semibold text-slate-600">Summary Style</span>
+        <div
+          class="inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-slate-200 shadow-sm"
+          role="group"
+          aria-label="Summary style switcher"
+        >
+          <button
+            type="button"
+            data-summary-style="brief"
+            class="summary-style-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+          >
+            Brief
+          </button>
+          <button
+            type="button"
+            data-summary-style="detailed"
+            class="summary-style-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow-sm transition"
+          >
+            Detailed
+          </button>
+          <button
+            type="button"
+            data-summary-style="bullets"
+            class="summary-style-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+          >
+            Key Bullets
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Summary Content Area -->
+      <div class="flex-1 overflow-y-auto px-5 py-5">
+        <!-- Loading State -->
+        <div id="summary-loading-state" class="hidden py-10 space-y-5">
+          <div class="flex flex-col items-center justify-center text-center gap-3">
+            <div class="w-9 h-9 rounded-full border-2 border-purple-600 border-t-transparent animate-spin"></div>
+            <div>
+              <p id="summary-loading-text" class="text-sm font-semibold text-slate-800">
+                Reading and summarizing all pages...
+              </p>
+              <p class="text-xs text-slate-500 mt-1">
+                Extracting key takeaways and page-cited sections across the full document.
+              </p>
+            </div>
+          </div>
+          <div class="max-w-xl mx-auto space-y-2.5 animate-pulse">
+            <div class="h-3 bg-slate-200/80 rounded-full w-3/4"></div>
+            <div class="h-3 bg-slate-200/80 rounded-full w-full"></div>
+            <div class="h-3 bg-slate-200/80 rounded-full w-5/6"></div>
+            <div class="h-3 bg-slate-200/80 rounded-full w-2/3"></div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="summary-error-state" class="hidden py-8">
+          <div class="rounded-xl border border-rose-200 bg-rose-50 p-5 text-center space-y-3">
+            <p class="text-sm font-semibold text-rose-800">Could not generate summary</p>
+            <p id="summary-error-message" class="text-xs text-rose-700 leading-relaxed"></p>
+            <button
+              id="summary-retry-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+
+        <!-- Rendered Summary State -->
+        <div id="summary-content-state" class="hidden space-y-5">
+          <!-- Key Highlights Top Box -->
+          <div
+            id="summary-highlights-box"
+            class="rounded-xl border border-purple-200/90 bg-gradient-to-br from-purple-50/90 via-white to-indigo-50/60 p-4 shadow-sm"
+          >
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-purple-600 text-white">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-purple-900">
+                Key Highlights
+              </h4>
+            </div>
+            <ul id="summary-highlights-list" class="space-y-2 text-xs sm:text-[13px] text-slate-700">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+
+          <!-- Full Formatted Markdown Summary Body -->
+          <div id="summary-markdown-body" class="text-sm text-slate-700 leading-relaxed space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <span id="summary-latency-label" class="text-xs font-medium text-slate-500 font-mono">
+          Ready
+        </span>
+        <div class="flex items-center gap-2">
+          <button
+            id="summary-copy-btn"
+            type="button"
+            disabled
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copy Summary</span>
+          </button>
+          <button
+            id="summary-download-btn"
+            type="button"
+            disabled
+            class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download Summary (.md)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- AUDIT DETAILS MODAL                                                 -->
+  <!-- =================================================================== -->
+  <div
+    id="audit-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="audit-modal-title"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 id="audit-modal-title" class="text-sm font-bold text-slate-900">Audit Record Details</h3>
+          <p id="audit-modal-subtitle" class="text-xs text-slate-500 mt-0.5 font-mono"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="audit-modal-copy-btn"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition"
+          >
+            Copy JSON
+          </button>
+          <button
+            id="audit-modal-close-btn"
+            type="button"
+            aria-label="Close modal"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="audit-modal-body" class="p-5 overflow-y-auto space-y-4 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- DELETE CONFIRMATION MODAL (NEVER USES NATIVE alert/confirm)         -->
+  <!-- =================================================================== -->
+  <div
+    id="delete-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-modal-title"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="delete-modal-title" class="text-sm font-bold text-slate-900">Delete Document?</h3>
+          <p id="delete-modal-message" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button
+          id="delete-cancel-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
+        >
+          Cancel
+        </button>
+        <button
+          id="delete-confirm-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition"
+        >
+          Delete Permanently
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TOP-RIGHT TOAST NOTIFICATION CONTAINER                              -->
+  <!-- =================================================================== -->
+  <div
+    id="toast-container"
+    aria-live="polite"
+    class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"
+  ></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

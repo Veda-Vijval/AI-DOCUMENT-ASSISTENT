@@ -1,0 +1,67 @@
+NORTHBRIDGE CLINICAL RESEARCH CORE
+STANDARD OPERATING PROCEDURE: BIOSPECIMEN INTAKE, STORAGE & CHAIN-OF-CUSTODY
+Document ID: SOP-LAB-112 | Effective Date: February 1, 2026 | Version: 4.1
+Responsible Unit: Clinical Biorepository & Translational Diagnostics Lab
+
+SECTION 1: PURPOSE, SCOPE & PERSONNEL RESPONSIBILITIES
+
+1.1 Purpose
+This Standard Operating Procedure (SOP-LAB-112) defines mandatory intake verification, barcoding, cold-chain storage tolerances, equipment calibration intervals, deviation escalation steps, and record retention rules for all human and animal biological specimens managed by the Northbridge Clinical Research Core.
+
+1.2 Roles & Accountability
+- Lab Accessioning Technician: Inspects incoming specimen containers, verifies requisition forms, applies cryo-resistant barcodes, and completes initial intake logging.
+- Biospecimen Custodian: Manages freezer inventory mapping, monitors automated telemetry dashboards, executes sample transfers, and maintains chain-of-custody records.
+- Laboratory Supervisor: Oversees daily biorepository operations, authorizes emergency sample relocations, evaluates temperature excursions, and reviews deviation reports.
+- Quality Assurance (QA) Officer: Audits calibration certificates, tracks Deviation Form DF-09 closures, and verifies long-term archival compliance.
+
+SECTION 2: SAMPLE INTAKE, LABELING & BARCODING STANDARDS
+
+2.1 Dual-Identifier Verification
+Every incoming biological sample must be verified against the accompanying Study Requisition Manifest using two independent identifiers: the anonymized Participant Study Code and the unique Collection Timestamp. Samples arriving with smudged labels, mismatched identifiers, cracked cryovials, or broken tamper-evident transport seals must be quarantined immediately in the Intake Hold bin and flagged for supervisor review.
+
+2.2 Cryo-Resistant Labeling & Barcoding
+Within 30 minutes of arrival at the accessioning bench, all accepted specimens must receive a thermal-transfer, cryo-resistant 2D DataMatrix barcode label rated for temperatures down to -196°C. Handwritten marker labels alone are strictly prohibited for long-term archival storage. Each barcode links directly to the Biorepository Inventory Management System (BIMS) with specimen matrix type (whole blood, plasma, serum, tissue biopsy, or extracted nucleic acid), aliquot volume, and parent study protocol ID.
+
+2.3 Intake Cold-Transfer Window
+Unprocessed whole blood and refrigerated biological samples must remain on wet ice or inside calibrated 2°C–8°C transfer carriers during accessioning and must be placed into designated cold-chain storage within 30 minutes of intake verification.
+
+SECTION 3: COLD-CHAIN STORAGE THRESHOLDS & MONITORING
+
+3.1 Mandatory Temperature Ranges
+Biological specimens must be stored strictly within the validated temperature band corresponding to their specimen class:
+- Ultra-Low Temperature (ULT) Freezers (Long-Term Plasma, Serum, Nucleic Acids, and Tissue Archives): Must be maintained at -80°C with a strict alarm tolerance of ±3°C (acceptable operating band: -77°C to -83°C).
+- Liquid Nitrogen Vapor-Phase Dewars (Viable Cellular Archives and Stem Cell Lines): Must be maintained between -150°C and -190°C with continuous liquid level monitoring.
+- Short-Term Laboratory Refrigerators (Temporary Pre-Processing Hold & Active Reagents): Must be maintained at 2°C–8°C for a maximum holding duration of 48 hours prior to aliquoting or ultra-low freezing.
+- Standard -20°C Enzyme & Buffer Freezers: Acceptable operating band of -18°C to -25°C; never approved for primary clinical trial biospecimen archiving.
+
+3.2 Continuous Automated Telemetry
+Every qualified storage unit is equipped with dual independent resistance temperature detectors (RTDs) wired to the centralized Telemetry Monitoring Network. Readings are automatically recorded every 5 minutes and archived in an immutable electronic log. If any unit crosses its tolerance boundary (such as a -80°C freezer warming above -77°C), an audible local alarm and automated SMS/email alert trigger immediately to on-call staff.
+
+SECTION 4: EQUIPMENT CALIBRATION & PREVENTATIVE MAINTENANCE
+
+4.1 Quarterly Calibration Schedule
+All freezer temperature probes, refrigerator data loggers, and telemetry alarm relays must undergo formal calibration verification on a quarterly schedule (every 90 days) against an external NIST-traceable reference thermometer. Any probe drifting by more than ±0.5°C from the NIST reference must be replaced immediately and documented in the Equipment Maintenance Ledger.
+
+4.2 Preventative Maintenance & Annual Validation
+- Monthly: Inspect condenser air filters, remove interior frost buildup, and verify backup CO2 emergency injection cylinder pressures.
+- Semi-Annually (every 6 months): Inspect door gaskets, vacuum compressor coils, and test automatic failover to hospital emergency generator power.
+- Annually (every 12 months): Perform full 24-hour thermal mapping and alarm notification drill certified by the Quality Assurance Officer.
+
+SECTION 5: TEMPERATURE DEVIATION & ESCALATION PROTOCOL
+
+5.1 Immediate Mitigation & Emergency Transfer
+If a -80°C ultra-low freezer or 2°C–8°C refrigerator experiences a temperature excursion lasting longer than 15 minutes (or suffers complete power/compressor failure), the Biospecimen Custodian must keep the unit door sealed to conserve thermal mass while staging pre-chilled insulated transfer totes and immediately relocating affected biological samples to the designated qualified backup -80°C freezer (Unit ULT-BACKUP-02).
+
+5.2 Escalation Steps & Reporting Timelines
+All cold-chain excursions, broken custody seals, or missed intake windows must follow these mandatory policy escalation steps:
+1. Immediate Verbal/Alert Escalation (Within 2 Hours): Notify the Laboratory Supervisor within 2 hours of detecting any temperature excursion or specimen integrity event, detailing the unit ID, peak temperature reached, excursion duration, and number of affected vials.
+2. Formal Written Deviation Report (Within 24 Hours): Complete and submit Deviation Form DF-09 ("Biospecimen Cold-Chain & Custody Deviation") to the Quality Assurance Officer within 24 hours, attaching exported 5-minute telemetry graphs covering 2 hours before and after the event.
+3. Study Sponsor & PI Notification (Within 48 Hours): If QA assessment determines that specimen viability or assay validity may be compromised, the Laboratory Supervisor must notify the affected Principal Investigator within 48 hours and tag impacted aliquots in BIMS as "Deviation Under Review."
+
+SECTION 6: CHAIN-OF-CUSTODY LOGS & RECORD RETENTION
+
+6.1 Chain-of-Custody Documentation
+Every transfer, thaw event, aliquot withdrawal, shipment, or disposal of a biological specimen requires an electronic BIMS scan paired with a dual-signed Chain-of-Custody Transfer Record capturing date, exact time, releasing custodian, receiving investigator, and freeze-thaw cycle count.
+
+6.2 Mandatory Record Retention
+All biospecimen intake manifests, chain-of-custody logs, automated temperature telemetry archives, quarterly calibration certificates, and completed Deviation Forms (DF-09) must be retained securely for a minimum of 10 years following final study closure or regulatory submission, whichever is later.

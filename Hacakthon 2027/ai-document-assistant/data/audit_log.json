@@ -1,0 +1,544 @@
+[
+  {
+    "event_id": "evt_04817c7559",
+    "timestamp": "2026-12-29T09:04:48Z",
+    "event_type": "UPLOAD",
+    "status": "SUCCESS",
+    "summary": "Indexed Northbridge University Research Data & AI Governance Handbook.pdf (3 pages, 16 chunks)",
+    "details": {
+      "doc_id": "doc_26545802",
+      "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+      "file_type": "pdf",
+      "file_size_bytes": 216453,
+      "pages": 3,
+      "words": 923,
+      "chunks": 16,
+      "embedding_mode": "demo",
+      "stage_timings_ms": {
+        "extract_ms": 469,
+        "chunk_ms": 2,
+        "embed_ms": 17,
+        "total_ms": 488
+      }
+    }
+  },
+  {
+    "event_id": "evt_b2c4609b73",
+    "timestamp": "2026-12-29T09:05:12Z",
+    "event_type": "QUERY",
+    "status": "SUCCESS",
+    "summary": "Q: What is the minimum retention period for funded clinical trials?",
+    "details": {
+      "query_id": "qry_64b3cd0dea",
+      "question": "What is the minimum retention period for funded clinical trials?",
+      "answer_preview": "Based on the retrieved document passages:\n- Funded Clinical Trials 10 Years Archive in High-Security Enclave; cryptographic. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 2]\n- Data-Retention (Z",
+      "answer": "Based on the retrieved document passages:\n- Funded Clinical Trials 10 Years Archive in High-Security Enclave; cryptographic. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 2]\n- Data-Retention (ZDR) agreement approved by the CISO. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 2]\n- Research records must be retained in an auditable, readable format for the minimum periods listed. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 2]\n- Record Category Minimum Retention Archival & Disposal Requirement. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 2]\n\n_Demo Mode (Local TF-IDF): Extractive summary synthesized locally from the highest-scoring passages. Add `GEMINI_API_KEY` to `.env` to enable full Gemini LLM synthesis._",
+      "grounded": true,
+      "doc_filter": [
+        "All Documents"
+      ],
+      "doc_ids": [],
+      "top_k": 4,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_26545802_p2_c7",
+          "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+          "page": 2,
+          "score": 0.378
+        },
+        {
+          "chunk_id": "doc_26545802_p2_c6",
+          "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+          "page": 2,
+          "score": 0.1857
+        },
+        {
+          "chunk_id": "doc_26545802_p2_c10",
+          "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+          "page": 2,
+          "score": 0.0565
+        },
+        {
+          "chunk_id": "doc_26545802_p1_c1",
+          "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+          "page": 1,
+          "score": 0.0387
+        }
+      ],
+      "citations_count": 4,
+      "mode": "demo",
+      "latency_ms": 5,
+      "warning": null
+    }
+  },
+  {
+    "event_id": "evt_42278ed083",
+    "timestamp": "2026-12-29T09:05:48Z",
+    "event_type": "UPLOAD",
+    "status": "ERROR",
+    "summary": "Rejected unsupported file: SSH AND SSL.pptx",
+    "details": {
+      "filename": "SSH AND SSL.pptx",
+      "error": "'SSH AND SSL.pptx': unsupported file type '.pptx'. Allowed: .pdf, .docx, .txt."
+    }
+  },
+  {
+    "event_id": "evt_2fff6b3fa6",
+    "timestamp": "2026-12-29T09:06:17Z",
+    "event_type": "UPLOAD",
+    "status": "SUCCESS",
+    "summary": "Indexed IAS NOTES CO1.pdf (54 pages, 161 chunks)",
+    "details": {
+      "doc_id": "doc_c35580fa",
+      "filename": "IAS NOTES CO1.pdf",
+      "file_type": "pdf",
+      "file_size_bytes": 2448021,
+      "pages": 54,
+      "words": 11461,
+      "chunks": 161,
+      "embedding_mode": "demo",
+      "stage_timings_ms": {
+        "extract_ms": 1267,
+        "chunk_ms": 9,
+        "embed_ms": 130,
+        "total_ms": 1406
+      }
+    }
+  },
+  {
+    "event_id": "evt_0287e38bd0",
+    "timestamp": "2026-12-29T09:06:45Z",
+    "event_type": "QUERY",
+    "status": "SUCCESS",
+    "summary": "Q: what are active attacks",
+    "details": {
+      "query_id": "qry_f49c4c23a7",
+      "question": "what are active attacks",
+      "answer_preview": "Based on the retrieved document passages:\n- Passive attacks are in the nature of eavesdropping on, or monitoring of, transmissions. [IAS NOTES CO1.pdf, Page 1]\n- In a masquerade attack, the intruder pretends to be a part",
+      "answer": "Based on the retrieved document passages:\n- Passive attacks are in the nature of eavesdropping on, or monitoring of, transmissions. [IAS NOTES CO1.pdf, Page 1]\n- In a masquerade attack, the intruder pretends to be a particular user of a system to gain access. [IAS NOTES CO1.pdf, Page 2]\n- active research laboratories. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 3]\n- Analysis (Form IR-12) within 5 business days detailing how the incident occurred and the. [Northbridge University Research Data & AI Governance Handbook.pdf, Page 3]\n\n_Demo Mode (Local TF-IDF): Extractive summary synthesized locally from the highest-scoring passages. Add `GEMINI_API_KEY` to `.env` to enable full Gemini LLM synthesis._",
+      "grounded": true,
+      "doc_filter": [
+        "All Documents"
+      ],
+      "doc_ids": [],
+      "top_k": 4,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_c35580fa_p28_c104",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 28,
+          "score": 0.2041
+        },
+        {
+          "chunk_id": "doc_c35580fa_p2_c3",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 2,
+          "score": 0.1977
+        },
+        {
+          "chunk_id": "doc_c35580fa_p1_c1",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 1,
+          "score": 0.1062
+        },
+        {
+          "chunk_id": "doc_26545802_p3_c14",
+          "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+          "page": 3,
+          "score": 0.1044
+        }
+      ],
+      "citations_count": 4,
+      "mode": "demo",
+      "latency_ms": 3,
+      "warning": null
+    }
+  },
+  {
+    "event_id": "evt_92f7f21e2a",
+    "timestamp": "2026-12-29T09:07:14Z",
+    "event_type": "DELETE",
+    "status": "SUCCESS",
+    "summary": "Deleted Northbridge University Research Data & AI Governance Handbook.pdf (16 chunks removed)",
+    "details": {
+      "doc_id": "doc_26545802",
+      "filename": "Northbridge University Research Data & AI Governance Handbook.pdf",
+      "chunks_removed": 16
+    }
+  },
+  {
+    "event_id": "evt_82f04b2f70",
+    "timestamp": "2026-12-29T09:07:35Z",
+    "event_type": "QUERY",
+    "status": "SUCCESS",
+    "summary": "Q: what is an attack",
+    "details": {
+      "query_id": "qry_708f76b332",
+      "question": "what is an attack",
+      "answer_preview": "Based on the retrieved document passages:\n- Passive attacks are in the nature of eavesdropping on, or monitoring of, transmissions. [IAS NOTES CO1.pdf, Page 1]\n- Attacks have been developed for block. [IAS NOTES CO1.pdf,",
+      "answer": "Based on the retrieved document passages:\n- Passive attacks are in the nature of eavesdropping on, or monitoring of, transmissions. [IAS NOTES CO1.pdf, Page 1]\n- Attacks have been developed for block. [IAS NOTES CO1.pdf, Page 26]\n- Linear cryptanalysis is one of the two most widely used attacks on. [IAS NOTES CO1.pdf, Page 26]\n- The attack relies primarily on the fact that a given input/output difference pattern only occurs for. [IAS NOTES CO1.pdf, Page 27]\n\n_Demo Mode (Local TF-IDF): Extractive summary synthesized locally from the highest-scoring passages. Add `GEMINI_API_KEY` to `.env` to enable full Gemini LLM synthesis._",
+      "grounded": true,
+      "doc_filter": [
+        "All Documents"
+      ],
+      "doc_ids": [],
+      "top_k": 4,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_c35580fa_p1_c1",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 1,
+          "score": 0.2021
+        },
+        {
+          "chunk_id": "doc_c35580fa_p28_c104",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 28,
+          "score": 0.1794
+        },
+        {
+          "chunk_id": "doc_c35580fa_p26_c92",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 26,
+          "score": 0.1739
+        },
+        {
+          "chunk_id": "doc_c35580fa_p27_c100",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 27,
+          "score": 0.1723
+        }
+      ],
+      "citations_count": 4,
+      "mode": "demo",
+      "latency_ms": 3,
+      "warning": null
+    }
+  },
+  {
+    "event_id": "evt_e3812cb426",
+    "timestamp": "2026-12-29T09:07:43Z",
+    "event_type": "QUERY",
+    "status": "SUCCESS",
+    "summary": "Q: active attack?",
+    "details": {
+      "query_id": "qry_75a02d5838",
+      "question": "active attack?",
+      "answer_preview": "Based on the retrieved document passages:\n- Passive attacks are in the nature of eavesdropping on, or monitoring of, transmissions. [IAS NOTES CO1.pdf, Page 1]\n- In a masquerade attack, the intruder pretends to be a part",
+      "answer": "Based on the retrieved document passages:\n- Passive attacks are in the nature of eavesdropping on, or monitoring of, transmissions. [IAS NOTES CO1.pdf, Page 1]\n- In a masquerade attack, the intruder pretends to be a particular user of a system to gain access. [IAS NOTES CO1.pdf, Page 2]\n- In a session replay attack, a hacker steals an authorized user’s log in information by stealing the. [IAS NOTES CO1.pdf, Page 2]\n- The goal of the opponent is to obtain information that is being transmitted. [IAS NOTES CO1.pdf, Page 1]\n\n_Demo Mode (Local TF-IDF): Extractive summary synthesized locally from the highest-scoring passages. Add `GEMINI_API_KEY` to `.env` to enable full Gemini LLM synthesis._",
+      "grounded": true,
+      "doc_filter": [
+        "All Documents"
+      ],
+      "doc_ids": [],
+      "top_k": 4,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_c35580fa_p28_c104",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 28,
+          "score": 0.2059
+        },
+        {
+          "chunk_id": "doc_c35580fa_p2_c3",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 2,
+          "score": 0.1975
+        },
+        {
+          "chunk_id": "doc_c35580fa_p1_c1",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 1,
+          "score": 0.0977
+        },
+        {
+          "chunk_id": "doc_c35580fa_p26_c92",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 26,
+          "score": 0.0841
+        }
+      ],
+      "citations_count": 4,
+      "mode": "demo",
+      "latency_ms": 2,
+      "warning": null
+    }
+  },
+  {
+    "event_id": "evt_6b2d861601",
+    "timestamp": "2026-12-29T09:08:09Z",
+    "event_type": "QUERY",
+    "status": "SUCCESS",
+    "summary": "Q: what is hill cipher",
+    "details": {
+      "query_id": "qry_c4a34da652",
+      "question": "what is hill cipher",
+      "answer_preview": "Based on the retrieved document passages:\n- The Hill cipher is an example of a block cipher. [IAS NOTES CO1.pdf, Page 11]\n- The Hill cipher was developed by Lester Hill and. [IAS NOTES CO1.pdf, Page 11]\n- In order to enc",
+      "answer": "Based on the retrieved document passages:\n- The Hill cipher is an example of a block cipher. [IAS NOTES CO1.pdf, Page 11]\n- The Hill cipher was developed by Lester Hill and. [IAS NOTES CO1.pdf, Page 11]\n- In order to encrypt a message using the Hill cipher, the sender and receiver must first agree upon a. [IAS NOTES CO1.pdf, Page 11]\n- Are Enciphered together in equal length blocks. [IAS NOTES CO1.pdf, Page 11]\n\n_Demo Mode (Local TF-IDF): Extractive summary synthesized locally from the highest-scoring passages. Add `GEMINI_API_KEY` to `.env` to enable full Gemini LLM synthesis._",
+      "grounded": true,
+      "doc_filter": [
+        "All Documents"
+      ],
+      "doc_ids": [],
+      "top_k": 4,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_c35580fa_p11_c36",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 11,
+          "score": 0.4008
+        },
+        {
+          "chunk_id": "doc_c35580fa_p12_c40",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 12,
+          "score": 0.1948
+        },
+        {
+          "chunk_id": "doc_c35580fa_p11_c38",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 11,
+          "score": 0.1795
+        },
+        {
+          "chunk_id": "doc_c35580fa_p50_c153",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 50,
+          "score": 0.1793
+        }
+      ],
+      "citations_count": 4,
+      "mode": "demo",
+      "latency_ms": 1,
+      "warning": null
+    }
+  },
+  {
+    "event_id": "evt_d6cf66a0da",
+    "timestamp": "2026-12-29T09:08:47Z",
+    "event_type": "DELETE",
+    "status": "SUCCESS",
+    "summary": "Deleted IAS NOTES CO1.pdf (161 chunks removed)",
+    "details": {
+      "doc_id": "doc_c35580fa",
+      "filename": "IAS NOTES CO1.pdf",
+      "chunks_removed": 161
+    }
+  },
+  {
+    "event_id": "evt_dcf323359e",
+    "timestamp": "2026-12-29T09:29:32Z",
+    "event_type": "UPLOAD",
+    "status": "SUCCESS",
+    "summary": "Indexed IAS NOTES CO1.pdf (54 pages, 161 chunks)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "file_type": "pdf",
+      "file_size_bytes": 2448021,
+      "pages": 54,
+      "words": 11461,
+      "chunks": 161,
+      "embedding_mode": "demo",
+      "stage_timings_ms": {
+        "extract_ms": 1820,
+        "chunk_ms": 10,
+        "embed_ms": 36,
+        "total_ms": 1866
+      }
+    }
+  },
+  {
+    "event_id": "evt_1d39e12ecd",
+    "timestamp": "2026-12-29T09:30:25Z",
+    "event_type": "QUERY",
+    "status": "SUCCESS",
+    "summary": "Q: what is hill cipher?",
+    "details": {
+      "query_id": "qry_3fceea2084",
+      "question": "what is hill cipher?",
+      "answer_preview": "Based on the retrieved document passages:\n- The Hill cipher is an example of a block cipher. [IAS NOTES CO1.pdf, Page 11]\n- The Hill cipher was developed by Lester Hill and. [IAS NOTES CO1.pdf, Page 11]\n- In order to enc",
+      "answer": "Based on the retrieved document passages:\n- The Hill cipher is an example of a block cipher. [IAS NOTES CO1.pdf, Page 11]\n- The Hill cipher was developed by Lester Hill and. [IAS NOTES CO1.pdf, Page 11]\n- In order to encrypt a message using the Hill cipher, the sender and receiver must first agree upon a. [IAS NOTES CO1.pdf, Page 11]\n- Are Enciphered together in equal length blocks. [IAS NOTES CO1.pdf, Page 11]\n\n_Demo Mode (Local TF-IDF): Extractive summary synthesized locally from the highest-scoring passages. Add `GEMINI_API_KEY` to `.env` to enable full Gemini LLM synthesis._",
+      "grounded": true,
+      "doc_filter": [
+        "All Documents"
+      ],
+      "doc_ids": [],
+      "top_k": 4,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_5e580482_p11_c36",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 11,
+          "score": 0.4008
+        },
+        {
+          "chunk_id": "doc_5e580482_p12_c40",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 12,
+          "score": 0.1948
+        },
+        {
+          "chunk_id": "doc_5e580482_p11_c38",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 11,
+          "score": 0.1795
+        },
+        {
+          "chunk_id": "doc_5e580482_p50_c153",
+          "filename": "IAS NOTES CO1.pdf",
+          "page": 50,
+          "score": 0.1793
+        }
+      ],
+      "citations_count": 4,
+      "mode": "demo",
+      "latency_ms": 10,
+      "warning": null
+    }
+  },
+  {
+    "event_id": "evt_c268d2ef64",
+    "timestamp": "2026-12-29T09:46:12Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (detailed, 54 pages)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "detailed",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": false,
+      "latency_ms": 121
+    }
+  },
+  {
+    "event_id": "evt_cb72142a92",
+    "timestamp": "2026-12-29T09:46:18Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (bullets, 54 pages)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "bullets",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": false,
+      "latency_ms": 81
+    }
+  },
+  {
+    "event_id": "evt_0b43cda7b2",
+    "timestamp": "2026-12-29T09:46:21Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (brief, 54 pages)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "brief",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": false,
+      "latency_ms": 78
+    }
+  },
+  {
+    "event_id": "evt_afdd151a7b",
+    "timestamp": "2026-12-29T09:48:16Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (detailed, 54 pages)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "detailed",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": false,
+      "latency_ms": 92
+    }
+  },
+  {
+    "event_id": "evt_c429e1d9d9",
+    "timestamp": "2026-12-29T09:48:24Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (bullets, 54 pages)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "bullets",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": false,
+      "latency_ms": 87
+    }
+  },
+  {
+    "event_id": "evt_2e00d8381a",
+    "timestamp": "2026-12-29T09:48:40Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (detailed, 54 pages, cached)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "detailed",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": true,
+      "latency_ms": 1
+    }
+  },
+  {
+    "event_id": "evt_7c316e406a",
+    "timestamp": "2026-12-29T09:48:48Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (brief, 54 pages)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "brief",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": false,
+      "latency_ms": 96
+    }
+  },
+  {
+    "event_id": "evt_61cea2bd73",
+    "timestamp": "2026-12-29T09:48:54Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (detailed, 54 pages, cached)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "detailed",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": true,
+      "latency_ms": 1
+    }
+  },
+  {
+    "event_id": "evt_38bc224369",
+    "timestamp": "2026-12-29T09:49:01Z",
+    "event_type": "SUMMARY",
+    "status": "SUCCESS",
+    "summary": "Summarized IAS NOTES CO1.pdf (bullets, 54 pages, cached)",
+    "details": {
+      "doc_id": "doc_5e580482",
+      "filename": "IAS NOTES CO1.pdf",
+      "style": "bullets",
+      "page_count": 54,
+      "mode": "demo",
+      "cached": true,
+      "latency_ms": 1
+    }
+  }
+]
